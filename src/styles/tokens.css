@@ -65,6 +65,12 @@
   --color-surface: #f4f1ea; /* cards, chips, inset panels */
   --color-field: #ffffff; /* form inputs */
   --color-hover: rgba(0, 0, 0, 0.022); /* subtle row/cell hover wash */
+  /* Loading shimmer (Skeleton, .shimmer). Opaque on purpose: a translucent
+     wash like --color-hover fades the sweep's band out instead of
+     brightening it, and a base equal to --color-surface vanishes inside a
+     filled Card. Values picked in issue #108's prototype. */
+  --color-skeleton-base: #e9e3d6;
+  --color-skeleton-highlight: #f7f4ee;
 
   /* Text — a 4-step hierarchy (strong → faint) */
   --color-text-strong: #1c1a16; /* headings, primary text */
@@ -231,6 +237,8 @@
   --color-surface: #1c1a15;
   --color-field: #1b1914;
   --color-hover: rgba(255, 255, 255, 0.04);
+  --color-skeleton-base: #26241e;
+  --color-skeleton-highlight: #36332b;
 
   --color-text-strong: #f3f0e8;
   --color-text: #cfc9bd;

@@ -1,0 +1,47 @@
+/* Background + sweep come from interactions.module.css's `.shimmer`,
+   composed in JS (see Skeleton.tsx) rather than via `composes:` — see
+   that file's header comment for why. */
+.skeleton {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  /* Space is held from the first frame; only the fill fades in, after a
+     short delay, so fast loads never flash a skeleton. A transition from
+     @starting-style keeps this CSS-only and leaves `.shimmer`'s
+     `animation` untouched. 200ms/200ms picked in issue #108. */
+  transition: opacity 200ms var(--easing-default) 200ms;
+  /* `rect` has no default height on purpose: one would beat a caller's
+     `aspectRatio`. */
+}
+
+@starting-style {
+  .skeleton {
+    opacity: 0;
+  }
+}
+
+.circle {
+  width: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+}
+
+/* Exactly one line tall (`1lh`), painting only a centred 1em band. An
+   inline-block in a line box would get blockified inside flex/grid and
+   collapse to 1em, shifting the layout when the real text arrives
+   (measured in #108). Two-class selector so `background-clip` beats
+   `.shimmer`'s `background` shorthand regardless of stylesheet order. */
+.skeleton.text {
+  box-sizing: content-box;
+  height: 1em;
+  padding-block: calc((1lh - 1em) / 2);
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Same delay, no fade. The sweep itself is frozen at the keyframe level
+     in animations.css. */
+  .skeleton {
+    transition-duration: 0s;
+  }
+}

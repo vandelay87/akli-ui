@@ -1,4 +1,4 @@
-import type { TestRunnerConfig } from '@storybook/test-runner'
+import { getStoryContext, type TestRunnerConfig } from '@storybook/test-runner'
 
 // Forces a theme global before each story's a11y check, driven by
 // STORYBOOK_A11Y_THEME so CI can gate multiple themes off one build (see
@@ -8,7 +8,15 @@ import type { TestRunnerConfig } from '@storybook/test-runner'
 // (the same event the toolbar switcher uses). Re-emitting before every story
 // raced with test-runner's per-story navigation, so it's applied once per
 // page via an in-page flag.
-const preVisit: TestRunnerConfig['preVisit'] = async (page) => {
+const preVisit: TestRunnerConfig['preVisit'] = async (page, context) => {
+  // A story with `parameters.reducedMotion: true` is rendered (and its play
+  // function run) under prefers-reduced-motion: reduce. Reset in postVisit,
+  // since the page is reused across stories.
+  const { parameters } = await getStoryContext(page, context)
+  if (parameters.reducedMotion) {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+  }
+
   const theme = process.env.STORYBOOK_A11Y_THEME
   if (!theme) return
 
@@ -24,6 +32,10 @@ const preVisit: TestRunnerConfig['preVisit'] = async (page) => {
   }, theme)
 }
 
-const config: TestRunnerConfig = { preVisit }
+const postVisit: TestRunnerConfig['postVisit'] = async (page) => {
+  await page.emulateMedia({ reducedMotion: null })
+}
+
+const config: TestRunnerConfig = { preVisit, postVisit }
 
 export default config
