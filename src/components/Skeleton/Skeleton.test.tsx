@@ -17,18 +17,15 @@ describe('Skeleton', () => {
     }
   )
 
-  // px only: jsdom rewrites rem to px and drops aspect-ratio and var()
-  // values entirely. aspectRatio is covered by the stories' play functions,
-  // in a real browser.
+  // px only: jsdom rewrites rem to px and can't compute aspect-ratio or
+  // CSS-module styles. aspectRatio and radius are covered by the stories'
+  // play functions, in a real browser.
   it('sizes the block from the CSS values the caller passes', () => {
-    const { container } = render(
-      <Skeleton width="200px" height="40px" radius="8px" />
-    )
+    const { container } = render(<Skeleton width="200px" height="40px" />)
 
     expect(container.firstElementChild).toHaveStyle({
       width: '200px',
       height: '40px',
-      borderRadius: '8px',
     })
   })
 

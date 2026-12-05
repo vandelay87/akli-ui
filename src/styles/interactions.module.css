@@ -254,7 +254,7 @@
   border-width: 2px;
 }
 
-/* ── Shimmer (loading placeholders: Skeleton, processing) ─────
+/* ── Shimmer (Skeleton, image processing) ─────────────────────
    Distinct technique from the existing `shimmer` keyframe in
    animations.css (translateX sweep of an overlay pseudo-element, used by
    Image's blur placeholder) — this ports _helpers.css's own

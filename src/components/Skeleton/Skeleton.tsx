@@ -1,4 +1,4 @@
-import type { FC } from 'react'
+import type { CSSProperties, FC } from 'react'
 import interactions from '../../styles/interactions.module.css'
 import { cx } from '../../utils/cx'
 import styles from './Skeleton.module.css'
@@ -43,12 +43,16 @@ const Skeleton: FC<SkeletonProps> = ({
       interactions.shimmer,
       className
     )}
-    style={{
-      width,
-      height: shape === 'text' ? undefined : height,
-      aspectRatio,
-      borderRadius: radius,
-    }}
+    style={
+      {
+        width,
+        height: shape === 'text' ? undefined : height,
+        aspectRatio,
+        // A variable, not borderRadius: `text` derives its band's rounding
+        // from it (see Skeleton.module.css).
+        '--skeleton-radius': radius,
+      } as CSSProperties
+    }
   />
 )
 

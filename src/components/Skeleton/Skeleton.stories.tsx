@@ -8,14 +8,12 @@ import Skeleton from './Skeleton'
 // Play functions here measure real layout in the browser (run by
 // @storybook/test-runner in CI). jsdom can't: it applies no CSS-module
 // styles and drops aspect-ratio entirely.
-const heightOf = (el: Element | null) => {
+const rectOf = (el: Element | null) => {
   if (!el) throw new Error('element to measure not found')
-  return el.getBoundingClientRect().height
+  return el.getBoundingClientRect()
 }
-const widthOf = (el: Element | null) => {
-  if (!el) throw new Error('element to measure not found')
-  return el.getBoundingClientRect().width
-}
+const heightOf = (el: Element | null) => rectOf(el).height
+const widthOf = (el: Element | null) => rectOf(el).width
 
 const meta = {
   title: 'Components/Skeleton',
@@ -49,7 +47,7 @@ There's no wrapper that skeletons a whole app. Each app adds skeletons one **loa
 - Waits whose result has an unknown shape (route lazy-load, auth check). Use \`Loading\`.
 - The page frame (header, footer, navigation), which renders straight away.
 - An image whose data has already arrived. \`Image\`'s own placeholder covers it.
-- User-triggered actions (submit, save). Use a spinner on the button.
+- User-triggered actions (submit, save). Use a loading indicator on the button.
 - Content further down the page whose layout shift no one sees. Last priority, if ever.
 `,
       },
@@ -74,11 +72,13 @@ export const Rect: Story = {
   play: async ({ canvasElement }) => {
     const block = canvasElement.querySelector('[data-testid="container"] > *')
     await expect(widthOf(block)).toBe(300)
+    // Default radius is --radius-sm (6px).
+    await expect(getComputedStyle(block!).borderTopLeftRadius).toBe('6px')
   },
 }
 
 export const RectWithAspectRatio: Story = {
-  args: { shape: 'rect', width: '320px', aspectRatio: '16/9' },
+  args: { shape: 'rect', width: '320px', aspectRatio: '16/9', radius: '0' },
   render: (args) => (
     <div data-testid="container">
       <Skeleton {...args} />
@@ -87,6 +87,8 @@ export const RectWithAspectRatio: Story = {
   play: async ({ canvasElement }) => {
     const block = canvasElement.querySelector('[data-testid="container"] > *')
     await expect(heightOf(block)).toBe(180)
+    // The caller's radius overrides the default.
+    await expect(getComputedStyle(block!).borderTopLeftRadius).toBe('0px')
   },
 }
 
