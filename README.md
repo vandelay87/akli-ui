@@ -8,7 +8,7 @@ See `docs/prds/` for the planned scope.
 
 ## Components
 
-`Button`, `Callout`, `Card`, `Footer`, `Grid`, `Header`, `Image`, `Input`, `Link`, `List`, `Loading`, `ThemeToggle`, `Typography`, plus a shared icon set (`icons` — imported individually, e.g. `IconPlus`). All import from the package's single entry point:
+`Button`, `Callout`, `Card`, `Footer`, `Grid`, `Header`, `Image`, `Input`, `Link`, `List`, `Loading`, `Skeleton`, `ThemeToggle`, `Typography`, plus a shared icon set (`icons` — imported individually, e.g. `IconPlus`). All import from the package's single entry point:
 
 ```tsx
 import { Button, Typography } from '@akli-dev/ui'

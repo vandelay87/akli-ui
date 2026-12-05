@@ -254,7 +254,7 @@
   border-width: 2px;
 }
 
-/* ── Shimmer (processing placeholders) ────────────────────────
+/* ── Shimmer (Skeleton, image processing) ─────────────────────
    Distinct technique from the existing `shimmer` keyframe in
    animations.css (translateX sweep of an overlay pseudo-element, used by
    Image's blur placeholder) — this ports _helpers.css's own
@@ -263,9 +263,9 @@
 .shimmer {
   background: linear-gradient(
     100deg,
-    var(--color-surface) 30%,
-    var(--color-hover) 50%,
-    var(--color-surface) 70%
+    var(--color-skeleton-base) 30%,
+    var(--color-skeleton-highlight) 50%,
+    var(--color-skeleton-base) 70%
   );
   background-size: 200% 100%;
   /* 1.3s not in the duration token scale; kept literal per _helpers.css spec.

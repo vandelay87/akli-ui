@@ -29,3 +29,17 @@ _Avoid_: preference, OS theme
 **Theme bootstrap**:
 The step that applies the theme before the page first paints, so a visitor never sees the wrong one flash.
 _Avoid_: theme script, no-flash script
+
+## Loading
+
+**Loading indicator**:
+A sign that something is on its way, used when what will appear isn't known in advance.
+_Avoid_: spinner, loader
+
+**Skeleton**:
+A stand-in shaped like content that is still on its way, holding that content's space so nothing moves when it arrives.
+_Avoid_: placeholder, ghost, shimmer
+
+**Image placeholder**:
+What fills an image's reserved space while the image itself loads.
+_Avoid_: skeleton, loading image
