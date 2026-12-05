@@ -23,32 +23,24 @@ const meta = {
     docs: {
       description: {
         component: `
-Stands in for content that is still on its way, holding that content's space so nothing moves when it arrives. It's a plain block: you arrange blocks to match your own content, and you choose their size.
+Stands in for content that is still on its way, holding its space so nothing moves when it arrives. It's a plain block: arrange blocks to match your content, and set their size.
 
-**Skeleton or \`Loading\`?** Use a Skeleton when you know the shape of what's coming (a row, a card, a profile header). Use the loading indicator, \`Loading\`, when you don't (a route loading in, an auth check).
+**Skeleton or \`Loading\`?** Use a Skeleton when you know the shape of what's coming (a row, a card, a profile header). Use \`Loading\` when you don't (a route loading in, an auth check).
 
-**Shapes.** \`rect\` fills its container's width: give it a \`height\` or an \`aspectRatio\`. \`circle\` needs one dimension. \`text\` is one line of the surrounding font tall, so wrap it in the same element and class as the real text and it will match exactly. For a paragraph, repeat \`text\` blocks and make the last one shorter.
+**Shapes.** \`rect\` fills its container's width: give it a \`height\` or an \`aspectRatio\`. \`circle\` needs one dimension. \`text\` is one line of the surrounding font tall, so place it inside the same element as the real text and it will match. For a paragraph, repeat \`text\` blocks and make the last one shorter.
 
-**Accessibility.** A Skeleton is always hidden from assistive tech and announces nothing. The loading region keeps one status line on screen that says it's loading (e.g. \`<p role="status">Loading the leaderboard…</p>\`). Never put a Skeleton and a \`Loading\` in the same region.
+**Accessibility.** A Skeleton is hidden from assistive tech and announces nothing. Keep one status line on screen for the loading region (e.g. \`<p role="status">Loading results…</p>\`), and don't put a Skeleton and a \`Loading\` in the same region.
 
-**Motion.** The fill fades in after a short delay, so fast loads never flash a skeleton; the space is held from the first frame either way. Under reduced motion the sweep is still and the fill appears without fading.
+**Motion.** The fill fades in after a short delay, so fast loads don't flash; the space is held from the first frame either way. Under reduced motion the sweep is still and the fill appears without fading.
 
-## When to use / where it goes
+## Where skeletons go
 
-There's no wrapper that skeletons a whole app. Each app adds skeletons one **loading boundary** at a time: wherever content waits on its own request or \`Suspense\` fallback.
+Add one skeleton per **loading boundary**: wherever content waits on its own request or \`Suspense\` fallback.
 
-- **Fold into the parent** when a child arrives with its parent. A detail page loaded in one request gets one page skeleton, not one per section.
-- **Give it its own skeleton** when it loads separately, or is an item repeated across pages (e.g. a \`RecipeCardSkeleton\` next to \`RecipeCard\`, rendered by every grid that shows cards).
-- **Build it from the real component's layout classes**, with Skeleton blocks in place of content, so sizes come from shared CSS and can't drift.
-- **Copy only the big shapes:** outer size and major blocks (image, title, lines, avatar, button). Skip icons, separators and small details. The bar is "nothing moves when the content arrives", not "looks identical".
-
-**Don't add a skeleton for:**
-
-- Waits whose result has an unknown shape (route lazy-load, auth check). Use \`Loading\`.
-- The page frame (header, footer, navigation), which renders straight away.
-- An image whose data has already arrived. \`Image\`'s own placeholder covers it.
-- User-triggered actions (submit, save). Use a loading indicator on the button.
-- Content further down the page whose layout shift no one sees. Last priority, if ever.
+- **Fold children into their parent** when they arrive together. A page loaded in one request gets one skeleton, not one per section.
+- **Give an item its own skeleton** when it loads separately or repeats across pages, such as a card shown in several lists. Keep it next to the real component.
+- **Build it from the real component's layout**, with Skeleton blocks in place of the content, so the two share their sizes.
+- **Match the major shapes only:** outer size, images, titles, lines of text, avatars and buttons. Leave out icons and small details.
 `,
       },
     },
