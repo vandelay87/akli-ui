@@ -14,12 +14,15 @@ describe('Image', () => {
     document.head.innerHTML = ''
   })
 
-  // The empty placeholder is a full-frame Skeleton: its CSS-module class
-  // carries the local name `skeleton`, and the old icon box (an <svg>) is gone.
+  // The empty Image placeholder is a full-frame Skeleton: CSS-module class
+  // names keep their local name (`skeleton`), and the old icon box (an
+  // <svg>) is gone.
+  const inPlaceholder = (container: HTMLElement, selector: string) =>
+    container.querySelector(`[class*="placeholderOverlay"] ${selector}`)
   const loadingSkeleton = (container: HTMLElement) =>
-    container.querySelector('[class*="placeholderOverlay"] [class*="skeleton"]')
+    inPlaceholder(container, '[class*="skeleton"]')
 
-  it('renders correctly and shows a skeleton placeholder initially', () => {
+  it('renders correctly and shows a Skeleton as the Image placeholder initially', () => {
     const { container } = render(<Image {...defaultProps} />)
 
     const img = screen.getByAltText('Test Image')
@@ -29,12 +32,10 @@ describe('Image', () => {
     const skeleton = loadingSkeleton(container)
     expect(skeleton).toBeInTheDocument()
     expect(skeleton).toHaveAttribute('aria-hidden', 'true')
-    expect(
-      container.querySelector('[class*="placeholderOverlay"] svg')
-    ).not.toBeInTheDocument()
+    expect(inPlaceholder(container, 'svg')).not.toBeInTheDocument()
   })
 
-  it('removes the skeleton placeholder and shows image on successful load', () => {
+  it('removes the Image placeholder and shows the image on successful load', () => {
     const { container } = render(<Image {...defaultProps} />)
     const img = screen.getByAltText('Test Image')
 
@@ -48,9 +49,7 @@ describe('Image', () => {
     const { container } = render(<Image {...defaultProps} placeholder="blur" />)
 
     expect(loadingSkeleton(container)).not.toBeInTheDocument()
-    expect(
-      container.querySelector('[class*="placeholderOverlay"] img')
-    ).toBeInTheDocument()
+    expect(inPlaceholder(container, 'img')).toBeInTheDocument()
   })
 
   it('handles error state and switches to fallback image', () => {

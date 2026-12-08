@@ -84,7 +84,7 @@ const HeldLoading = (args: Story['args']) => {
   }, [])
 
   return (
-    <div ref={holdLoad}>
+    <div ref={holdLoad} data-testid="held-image">
       <Image {...args} alt={args?.alt ?? ''} src={src} />
     </div>
   )
@@ -97,10 +97,11 @@ export const Loading: Story = {
   },
   render: (args) => <HeldLoading {...args} />,
   play: async ({ canvasElement }) => {
+    // figure > frame (Image's `.container`) > placeholder overlay > Skeleton
     const frame = canvasElement.querySelector<HTMLElement>(
-      '[class*="container"]'
+      '[data-testid="held-image"] figure > div'
     )!
-    const skeleton = frame.querySelector<HTMLElement>('[class*="skeleton"]')
+    const skeleton = frame.querySelector<HTMLElement>('[aria-hidden] > span')
     await expect(skeleton).toBeInTheDocument()
     await expect(frame.querySelector('svg')).not.toBeInTheDocument()
 
