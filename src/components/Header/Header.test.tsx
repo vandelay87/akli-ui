@@ -1,9 +1,10 @@
-import { render, screen, fireEvent } from '@testing-library/react'
+import { act, render, screen, fireEvent } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import {
   expectNoA11yViolations,
+  MockResizeObserver,
   mockMatchMedia,
   resetTheme,
 } from '../../../tests/setup'
@@ -170,6 +171,10 @@ describe('Header', () => {
   })
 
   describe('--header-height custom property', () => {
+    beforeEach(() => {
+      MockResizeObserver.instances = []
+    })
+
     afterEach(() => {
       document.documentElement.style.removeProperty('--header-height')
     })
@@ -182,6 +187,27 @@ describe('Header', () => {
 
       expect(headerHeight).not.toBe('')
       expect(headerHeight).toMatch(/^\d+(\.\d+)?px$/)
+    })
+
+    it('tracks the <header> element as it resizes (e.g. wrapping on narrow viewports)', () => {
+      renderWithRouter(<Header />)
+
+      const header = screen.getByRole('banner')
+      const observer = MockResizeObserver.instances.find((instance) =>
+        instance.observe.mock.calls.some(([element]) => element === header)
+      )
+      expect(observer).toBeDefined()
+
+      act(() => {
+        observer!.fire({
+          target: header,
+          borderBoxSize: [{ blockSize: 112, inlineSize: 0 }],
+        })
+      })
+
+      expect(
+        document.documentElement.style.getPropertyValue('--header-height')
+      ).toBe('112px')
     })
   })
 })
