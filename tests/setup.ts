@@ -32,16 +32,18 @@ export const expectNoA11yViolations = async (
 // registers this globally for the same reason.
 //
 // Auto-fires its callback once, synchronously, from `observe()` — sufficient
-// for consumers that just need "don't throw, fire once" (e.g. Header.test.tsx,
-// which never inspects the resulting height value). Also tracks every
+// for consumers that just need "don't throw, fire once". Also tracks every
 // constructed instance and exposes `fire(entry)` so a test that needs finer
-// control (e.g. useMeasuredHeightVar.test.ts's dedup/caching test, which must
+// control (e.g. useMeasuredHeightVar.test.tsx's dedup/caching test, which must
 // fire the same observer instance repeatedly with custom entries) can reach
 // in and drive it manually — reset `MockResizeObserver.instances = []` in
 // that file's own `beforeEach` since the array is static and accumulates
-// across tests within a file.
+// across tests within a file. A test that must control every firing (so the
+// auto-fire's `0px` jsdom height can't mask a caching bug) sets
+// `MockResizeObserver.autoFire = false` and restores it afterwards.
 export class MockResizeObserver {
   static instances: MockResizeObserver[] = []
+  static autoFire = true
   callback: ResizeObserverCallback
   observe: ReturnType<typeof vi.fn>
   unobserve = vi.fn()
@@ -51,6 +53,7 @@ export class MockResizeObserver {
     this.callback = callback
     MockResizeObserver.instances.push(this)
     this.observe = vi.fn((element: Element) => {
+      if (!MockResizeObserver.autoFire) return
       callback(
         [{ target: element } as ResizeObserverEntry],
         this as unknown as ResizeObserver
