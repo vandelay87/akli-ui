@@ -34,24 +34,6 @@
   transform: scale(1.1);
 }
 
-/* ── Shimmer placeholder ─────────────────────────────────── */
-/* ── Empty placeholder (icon centered) ───────────────────── */
-.emptyPlaceholder {
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.emptyPlaceholder svg {
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--color-text-muted);
-}
-
 /* ── Error overlay ───────────────────────────────────────── */
 .errorOverlay {
   position: absolute;

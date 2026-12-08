@@ -14,23 +14,43 @@ describe('Image', () => {
     document.head.innerHTML = ''
   })
 
-  it('renders correctly and shows placeholder initially', () => {
-    render(<Image {...defaultProps} />)
+  // The empty placeholder is a full-frame Skeleton: its CSS-module class
+  // carries the local name `skeleton`, and the old icon box (an <svg>) is gone.
+  const loadingSkeleton = (container: HTMLElement) =>
+    container.querySelector('[class*="placeholderOverlay"] [class*="skeleton"]')
 
-    // Find the image by alt text
+  it('renders correctly and shows a skeleton placeholder initially', () => {
+    const { container } = render(<Image {...defaultProps} />)
+
     const img = screen.getByAltText('Test Image')
     expect(img).toBeInTheDocument()
-    // Before load, the image should not have the loaded class
     expect(img.className).not.toMatch(/loaded/)
+
+    const skeleton = loadingSkeleton(container)
+    expect(skeleton).toBeInTheDocument()
+    expect(skeleton).toHaveAttribute('aria-hidden', 'true')
+    expect(
+      container.querySelector('[class*="placeholderOverlay"] svg')
+    ).not.toBeInTheDocument()
   })
 
-  it('removes placeholder and shows image on successful load', () => {
-    render(<Image {...defaultProps} />)
+  it('removes the skeleton placeholder and shows image on successful load', () => {
+    const { container } = render(<Image {...defaultProps} />)
     const img = screen.getByAltText('Test Image')
 
     fireEvent.load(img)
-    // After load, the image should have the loaded class
+
     expect(img.className).toMatch(/loaded/)
+    expect(loadingSkeleton(container)).not.toBeInTheDocument()
+  })
+
+  it('keeps the blurred preview, not a skeleton, for placeholder="blur"', () => {
+    const { container } = render(<Image {...defaultProps} placeholder="blur" />)
+
+    expect(loadingSkeleton(container)).not.toBeInTheDocument()
+    expect(
+      container.querySelector('[class*="placeholderOverlay"] img')
+    ).toBeInTheDocument()
   })
 
   it('handles error state and switches to fallback image', () => {
@@ -200,11 +220,16 @@ describe('Image', () => {
     await expectNoA11yViolations(container)
   })
 
-  it('renders the loading placeholder with no detectable axe violations', async () => {
-    const { container } = render(<Image {...defaultProps} placeholder="blur" />)
+  it.each(['empty', 'blur'] as const)(
+    'renders the %s loading placeholder with no detectable axe violations',
+    async (placeholder) => {
+      const { container } = render(
+        <Image {...defaultProps} placeholder={placeholder} />
+      )
 
-    await expectNoA11yViolations(container)
-  })
+      await expectNoA11yViolations(container)
+    }
+  )
 
   it('renders the error state with no detectable axe violations', async () => {
     const { container } = render(<Image {...defaultProps} />)

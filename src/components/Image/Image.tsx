@@ -8,7 +8,8 @@ import {
   ReactEventHandler,
 } from 'react'
 import { cx } from '../../utils/cx'
-import { iconImage, iconWarning } from '../Icons'
+import { iconWarning } from '../Icons'
+import Skeleton from '../Skeleton'
 import styles from './Image.module.css'
 
 const generateBlurDataURL = (baseSrc: string) =>
@@ -120,7 +121,8 @@ const ImageFrame: FC<ImageFrameProps> = ({
               aria-hidden="true"
             />
           ) : (
-            <div className={styles.emptyPlaceholder}>{iconImage}</div>
+            // radius 0: `.container` already clips to its own rounded border.
+            <Skeleton shape="rect" height="100%" radius="0" />
           )}
         </div>
       )}
