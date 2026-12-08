@@ -2,7 +2,6 @@ import Button from '@components/Button'
 import ThemeToggle from '@components/ThemeToggle'
 import { useMeasuredHeightVar } from '@hooks/useMeasuredHeightVar'
 import type { FC } from 'react'
-import { useRef } from 'react'
 import { Link as RouterLink, useLocation } from 'react-router-dom'
 import interactions from '../../styles/interactions.module.css'
 import { cx } from '../../utils/cx'
@@ -35,6 +34,18 @@ const isLinkActive = (pathname: string, to: string) =>
     ? pathname === '/'
     : pathname === to || pathname.startsWith(`${to}/`)
 
+/**
+ * The site's sticky top bar: wordmark, nav links and theme toggle, plus the
+ * signed-in email and "Log out" in the admin variant.
+ *
+ * Header keeps `--header-height` on `<html>` set to its own rendered height,
+ * rounded to whole pixels, and updates it whenever that height changes,
+ * including when the header wraps onto two rows on narrow viewports. Until
+ * Header mounts, the variable falls back to the `--header-height` token. Use
+ * it to keep content clear of the sticky header, e.g.
+ * `scroll-margin-block-start: var(--header-height)` on landmarks or focus
+ * targets, so a focused element is never hidden underneath it (WCAG 2.4.11).
+ */
 const Header: FC<HeaderProps> = ({
   variant = 'public',
   brand = 'Akli Aissat',
@@ -45,9 +56,7 @@ const Header: FC<HeaderProps> = ({
   className: extraClassName,
 }) => {
   const { pathname } = useLocation()
-  const headerRef = useRef<HTMLElement>(null)
-
-  useMeasuredHeightVar(headerRef, '--header-height')
+  const headerRef = useMeasuredHeightVar('--header-height')
 
   const className = cx(
     styles.header,
