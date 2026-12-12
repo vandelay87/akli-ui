@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, expectTypeOf, vi, beforeEach } from 'vitest'
 import { expectNoA11yViolations } from '../../../tests/setup'
-import Image from './Image'
+import Image, { type ImageProps } from './Image'
 
 describe('Image', () => {
   const defaultProps = {
@@ -14,7 +14,7 @@ describe('Image', () => {
     document.head.innerHTML = ''
   })
 
-  // The empty Image placeholder is a full-frame Skeleton: CSS-module class
+  // The Image placeholder is a full-frame Skeleton: CSS-module class
   // names keep their local name (`skeleton`), and the old icon box (an
   // <svg>) is gone.
   const inPlaceholder = (container: HTMLElement, selector: string) =>
@@ -45,11 +45,11 @@ describe('Image', () => {
     expect(loadingSkeleton(container)).not.toBeInTheDocument()
   })
 
-  it('keeps the blurred preview, not a skeleton, for placeholder="blur"', () => {
-    const { container } = render(<Image {...defaultProps} placeholder="blur" />)
-
-    expect(loadingSkeleton(container)).not.toBeInTheDocument()
-    expect(inPlaceholder(container, 'img')).toBeInTheDocument()
+  it('has no placeholder or blurDataURL props', () => {
+    // The blur placeholder was removed (issue #119): the Skeleton is the only
+    // Image placeholder, so neither prop exists any more.
+    expectTypeOf<ImageProps>().not.toHaveProperty('placeholder')
+    expectTypeOf<ImageProps>().not.toHaveProperty('blurDataURL')
   })
 
   it('handles error state and switches to fallback image', () => {
@@ -122,22 +122,6 @@ describe('Image', () => {
 
     fireEvent.load(img)
     expect(onLoad.mock.calls[0][0]).toHaveProperty('type', 'load')
-  })
-
-  it('builds a valid blur URL when src already has a query string', () => {
-    const { container } = render(
-      <Image
-        {...defaultProps}
-        src="https://example.com/test.jpg?v=2"
-        placeholder="blur"
-      />
-    )
-
-    const blur = container.querySelector('img[aria-hidden="true"]')
-    expect(blur).toHaveAttribute(
-      'src',
-      'https://example.com/test.jpg?v=2&w=10&h=10&blur=10&q=1'
-    )
   })
 
   it('triggers preload and high priority for priority images', () => {
@@ -219,16 +203,11 @@ describe('Image', () => {
     await expectNoA11yViolations(container)
   })
 
-  it.each(['empty', 'blur'] as const)(
-    'renders the %s loading placeholder with no detectable axe violations',
-    async (placeholder) => {
-      const { container } = render(
-        <Image {...defaultProps} placeholder={placeholder} />
-      )
+  it('renders the loading placeholder with no detectable axe violations', async () => {
+    const { container } = render(<Image {...defaultProps} />)
 
-      await expectNoA11yViolations(container)
-    }
-  )
+    await expectNoA11yViolations(container)
+  })
 
   it('renders the error state with no detectable axe violations', async () => {
     const { container } = render(<Image {...defaultProps} />)
