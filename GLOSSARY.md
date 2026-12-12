@@ -41,5 +41,5 @@ A stand-in shaped like content that is still on its way, holding that content's 
 _Avoid_: placeholder, ghost, shimmer
 
 **Image placeholder**:
-What fills an image's reserved space while the image itself loads. Today a full-frame Skeleton always draws it. Image placeholder is the role and Skeleton is what draws it, so don't use the two names for each other.
+What fills an image's reserved space while the image itself loads. A full-frame Skeleton draws it. Image placeholder is the role and Skeleton is what draws it, so don't use the two names for each other.
 _Avoid_: skeleton, loading image

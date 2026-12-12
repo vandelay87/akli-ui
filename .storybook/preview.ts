@@ -15,7 +15,7 @@ import { applyTheme, type Theme } from '../src/theme/theme'
 // through src/index.ts's barrel import, which nothing in Storybook's story
 // graph goes through (stories import each component directly from its own
 // module, not via the barrel) — components whose CSS Modules reference its
-// `global(spin)`/`global(shimmer)` keyframes (e.g. Button's loading
+// `global(spin)`/`global(shimmerSweep)` keyframes (e.g. Button's loading
 // spinner) would otherwise silently no-op.
 import '../src/styles/animations.css'
 import '../src/styles/fonts.css'
