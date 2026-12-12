@@ -12,9 +12,6 @@ import { iconWarning } from '../Icons'
 import Skeleton from '../Skeleton'
 import styles from './Image.module.css'
 
-const generateBlurDataURL = (baseSrc: string) =>
-  `${baseSrc}${baseSrc.includes('?') ? '&' : '?'}w=10&h=10&blur=10&q=1`
-
 const DEFAULT_RESPONSIVE_SIZES =
   '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
 
@@ -29,8 +26,6 @@ export interface ImageProps extends Omit<
   aspectRatio?: string
   objectFit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down'
   objectPosition?: string
-  placeholder?: 'blur' | 'empty'
-  blurDataURL?: string
   fallbackSrc?: string
   onLoad?: ReactEventHandler<HTMLImageElement>
   /**
@@ -65,8 +60,6 @@ const ImageFrame: FC<ImageFrameProps> = ({
   priority,
   objectFit = 'cover',
   objectPosition = 'center',
-  placeholder = 'empty',
-  blurDataURL,
   fallbackSrc,
   onLoad,
   onError,
@@ -106,24 +99,9 @@ const ImageFrame: FC<ImageFrameProps> = ({
   return (
     <>
       {status.phase === 'loading' && (
-        <div
-          className={cx(
-            styles.placeholderOverlay,
-            placeholder === 'blur' && styles.placeholderOverlayBlur
-          )}
-          aria-hidden="true"
-        >
-          {placeholder === 'blur' ? (
-            <img
-              src={blurDataURL || generateBlurDataURL(src)}
-              alt=""
-              className={styles.blurImage}
-              aria-hidden="true"
-            />
-          ) : (
-            // radius 0: `.container` already clips to its own rounded border.
-            <Skeleton shape="rect" height="100%" radius="0" />
-          )}
+        <div className={styles.placeholderOverlay} aria-hidden="true">
+          {/* radius 0: `.container` already clips to its own rounded border. */}
+          <Skeleton shape="rect" height="100%" radius="0" />
         </div>
       )}
 
