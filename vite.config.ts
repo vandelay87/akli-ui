@@ -238,7 +238,15 @@ export default defineConfig({
           // there): under preserveModules this pattern names *every*
           // emitted module, not just the four declared entries, and
           // `[name]` already carries each module's src-relative directory.
-          entryFileNames: '[name].js',
+          //
+          // A function, not `'[name].js'`: from Vite 8.4 a preserved
+          // `.module.css` module's chunk name keeps its `.css` extension
+          // (`Button.module.css`), so a flat pattern emits
+          // `Button.module.css.js` where earlier versions emitted
+          // `Button.module.js`. Stripping the trailing `.css` holds dist/'s
+          // file layout stable across that bump — check-css-tree-shaking.ts
+          // relies on the `<Name>.module.js` path.
+          entryFileNames: ({ name }) => `${name.replace(/\.css$/, '')}.js`,
           // Must be a function, not a flat string: a flat
           // `'assets/[name]-[hash][extname]'` pattern applies to *every*
           // Rollup-emitted asset, and the only one in this build that
