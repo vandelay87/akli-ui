@@ -322,9 +322,10 @@ export const iconNotFound = (
   </svg>
 )
 
-// No explicit width/height — Image.module.css's `.emptyPlaceholder svg`
-// rule sizes it (same descendant-selector pattern as `.errorIcon svg` in
-// the same file), since Image is this icon's only consumer.
+// No explicit width/height — sized by the consumer's CSS via a descendant
+// selector (as `.errorIcon svg` does for iconWarning in Image.module.css).
+// Image no longer uses it (its empty placeholder is a Skeleton since #115),
+// but it stays exported for consumers.
 export const iconImage = (
   <svg
     viewBox="0 0 24 24"
