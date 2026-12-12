@@ -1,5 +1,19 @@
 # @akli-dev/ui
 
+## 3.0.0
+
+### Major Changes
+
+- [#120](https://github.com/vandelay87/akli-ui/pull/120) [`bbb1cfc`](https://github.com/vandelay87/akli-ui/commit/bbb1cfcf16d291ae31fec559d450979146b1eb67) Thanks [@vandelay87](https://github.com/vandelay87)! - Removed `placeholder` and `blurDataURL` from `<Image>`. The Skeleton is now the only Image placeholder. No replacement is needed: delete the props wherever you pass them. The automatic blur preview downloaded the full image a second time from any CDN that ignores its `?w=10&h=10&blur=10&q=1` query, and no consumer used it. The unused global `shimmer` @keyframes is also gone from the package stylesheet. `Skeleton` uses `shimmerSweep`, which stays.
+
+### Minor Changes
+
+- [#118](https://github.com/vandelay87/akli-ui/pull/118) [`195150e`](https://github.com/vandelay87/akli-ui/commit/195150ee5372fad3a14ee859df048849f9456446) Thanks [@vandelay87](https://github.com/vandelay87)! - `Image`'s loading placeholder is now a full-frame `Skeleton` in place of the small box with an image icon, so the space an image holds while it loads matches the rest of the loading UI. Skeleton's delayed fade-in means cached and fast loads never flash it, in browsers with `@starting-style` (Safari 17.5+, Firefox 129+). Older browsers show the fill straight away. The error state and the loaded fade-in look the same as before.
+
+### Patch Changes
+
+- [#116](https://github.com/vandelay87/akli-ui/pull/116) [`d9b6fe4`](https://github.com/vandelay87/akli-ui/commit/d9b6fe428ccd90e72c8e87cc1b1fbf8ba7b0eb48) Thanks [@vandelay87](https://github.com/vandelay87)! - `Header` now keeps `--header-height` updated even if its `<header>` element mounts late or is replaced, for example by a wrapper, a `key` or a conditional added above it. Before, the height was only measured on the first element it found. Nothing changes for current consumers. The `--header-height` contract is now documented on `Header`'s docs page.
+
 ## 2.5.0
 
 ### Minor Changes
