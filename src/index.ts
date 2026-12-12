@@ -9,8 +9,8 @@
 // stays a single barrel for now rather than pre-empting that call.
 //
 // Side-effect import, not a re-export: animations.css is a plain
-// (non-CSS-Module) global stylesheet holding the `spin`/`shimmer`/
-// `shimmerSweep` @keyframes that Button.module.css's `animation:
+// (non-CSS-Module) global stylesheet holding the `spin`/`shimmerSweep`
+// @keyframes that Button.module.css's `animation:
 // global(spin) ...` depends on. It has no JS-visible exports — the
 // import exists purely so this entry's CSS output (dist/index.css)
 // includes it, per `sideEffects: ["*.css"]` in package.json (which

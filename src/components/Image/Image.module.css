@@ -21,19 +21,6 @@
   opacity: 1;
 }
 
-.placeholderOverlayBlur {
-  backdrop-filter: blur(4px); /* sm blur */
-}
-
-/* ── Blur placeholder image ──────────────────────────────── */
-.blurImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(4px);
-  transform: scale(1.1);
-}
-
 /* ── Error overlay ───────────────────────────────────────── */
 .errorOverlay {
   position: absolute;

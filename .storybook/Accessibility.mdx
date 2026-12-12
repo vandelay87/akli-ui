@@ -24,7 +24,7 @@ can re-check anything.
 | Card                                  | nothing extra when relying on the `onClick` → `<button>` upgrade               | real `<button type="button">` when `onClick` is set and `as` isn't overridden                       |
 | Callout                               | avoid rendering two same-`type` Callouts on one page (id collision, see below) | `role="note"` + `aria-labelledby` to the type label                                                 |
 | Grid                                  | be aware content is wrapped as a list                                          | renders as `<ul role="list">` / `<li role="listitem">` (via `List`)                                 |
-| Image                                 | a real `alt` (required by the type)                                            | decorative placeholder/blur states auto-`aria-hidden`; load errors auto-announce (`role="alert"`)   |
+| Image                                 | a real `alt` (required by the type)                                            | decorative loading placeholder auto-`aria-hidden`; load errors auto-announce (`role="alert"`)       |
 | Loading                               | nothing                                                                        | `role="status"` + `aria-live="polite"` + single, non-duplicated announcement                        |
 | List / ListItem                       | nothing                                                                        | restores `role="list"`/`role="listitem"` lost to `list-style: none`                                 |
 | Header                                | nothing for standard usage                                                     | nav `aria-label` and active-link `aria-current="page"` are automatic                                |
@@ -185,10 +185,8 @@ announce it as a list of N items regardless of what you put in it.
   alt text at compile time. There is no auto-generated fallback — an
   empty string (`alt=""`) is valid for genuinely decorative use, but
   Image will not infer that for you.
-- **ARIA auto-applied.** The loading placeholder overlay (both the blur
-  variant's tiny preview `<img alt="" aria-hidden="true">` and the default
-  full-frame Skeleton) is `aria-hidden="true"` automatically — never
-  announced. On load failure, the error state automatically gets
+- **ARIA auto-applied.** The loading placeholder overlay (a full-frame
+  Skeleton) is `aria-hidden="true"` automatically — never announced. On load failure, the error state automatically gets
   `role="alert" aria-live="polite"`, so a failed image is announced to
   screen reader users without any consumer action. The optional `caption`
   prop renders inside a semantic `<figure>`/`<figcaption>` pairing — no
