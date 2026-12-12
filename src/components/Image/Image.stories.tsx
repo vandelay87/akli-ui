@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useCallback, useState } from 'react'
+import { expect } from 'storybook/test'
 
 import Image from './Image'
 import placeholder from './placeholder.png'
@@ -63,5 +65,51 @@ export const BrokenImage: Story = {
     // resolve), while still exercising Image's real error-state UI.
     src: '/this-file-does-not-exist.jpg',
     alt: 'An image that fails to load',
+  },
+}
+
+/**
+ * Holds the image in its loading phase so the placeholder stays on screen:
+ * a capture-phase listener on a wrapper swallows the `load` event before it
+ * reaches the `<img>`, and a per-mount cache-busting query keeps the
+ * image's already-`complete` check from skipping straight to loaded.
+ */
+const HeldLoading = (args: Story['args']) => {
+  const [src] = useState(() => `${placeholder}?held=${Date.now()}`)
+  const holdLoad = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return
+    const swallow = (event: Event) => event.stopPropagation()
+    node.addEventListener('load', swallow, true)
+    return () => node.removeEventListener('load', swallow, true)
+  }, [])
+
+  return (
+    <div ref={holdLoad} data-testid="held-image">
+      <Image {...args} alt={args?.alt ?? ''} src={src} />
+    </div>
+  )
+}
+
+export const Loading: Story = {
+  args: {
+    ...Default.args,
+    alt: 'A sheet-pan dinner that is still loading',
+  },
+  render: (args) => <HeldLoading {...args} />,
+  play: async ({ canvasElement }) => {
+    // figure > frame (Image's `.container`) > placeholder overlay > Skeleton
+    const frame = canvasElement.querySelector<HTMLElement>(
+      '[data-testid="held-image"] figure > div'
+    )!
+    const skeleton = frame.querySelector<HTMLElement>('[aria-hidden] > span')
+    await expect(skeleton).toBeInTheDocument()
+    await expect(frame.querySelector('svg')).not.toBeInTheDocument()
+
+    // Fills the frame inside its border, square-cornered: the container's
+    // own rounded border does the clipping.
+    const box = skeleton!.getBoundingClientRect()
+    await expect(box.width).toBe(frame.clientWidth)
+    await expect(box.height).toBe(frame.clientHeight)
+    await expect(getComputedStyle(skeleton!).borderTopLeftRadius).toBe('0px')
   },
 }
