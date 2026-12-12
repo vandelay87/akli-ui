@@ -255,11 +255,8 @@
 }
 
 /* ── Shimmer (Skeleton, image processing) ─────────────────────
-   Distinct technique from the existing `shimmer` keyframe in
-   animations.css (translateX sweep of an overlay pseudo-element, used by
-   Image's blur placeholder) — this ports _helpers.css's own
-   background-position sweep on a gradient background, so it gets its own
-   keyframe (`shimmerSweep`) rather than overloading the existing one. */
+   Ports _helpers.css's background-position sweep on a gradient
+   background, driven by the `shimmerSweep` keyframe in animations.css. */
 .shimmer {
   background: linear-gradient(
     100deg,

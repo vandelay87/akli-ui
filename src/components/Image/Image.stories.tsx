@@ -48,15 +48,6 @@ export const WithCaption: Story = {
   },
 }
 
-export const BlurPlaceholder: Story = {
-  args: {
-    ...Default.args,
-    src: placeholder,
-    alt: 'Miso brown butter cookies cooling on a wire rack',
-    placeholder: 'blur',
-  },
-}
-
 export const BrokenImage: Story = {
   args: {
     ...Default.args,
