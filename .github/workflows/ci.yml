@@ -19,8 +19,6 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      # Nothing else enforces Oxfmt's formatting. `pnpm format` fixes a
-      # failure.
       - name: Format
         run: pnpm check:format
 

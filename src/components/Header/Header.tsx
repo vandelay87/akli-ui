@@ -34,7 +34,7 @@ export interface HeaderProps {
 const isLinkActive = (pathname: string, to: string) =>
   to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
 
-const noLinks: HeaderLink[] = [];
+const defaultLinks: HeaderLink[] = [];
 
 /**
  * The site's sticky top bar: wordmark, nav links and theme toggle, plus the
@@ -52,7 +52,7 @@ const Header: FC<HeaderProps> = ({
   variant = "public",
   brand = "Akli Aissat",
   brandTo = "/",
-  links = noLinks,
+  links = defaultLinks,
   email,
   onLogout,
   className: extraClassName,

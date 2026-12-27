@@ -65,7 +65,7 @@ const tokensCssPath = join(dirname(fileURLToPath(import.meta.url)), "tokens.css"
 const tokensCss = readFileSync(tokensCssPath, "utf-8");
 
 // A pattern, not a literal, so the lookup doesn't depend on formatting
-// (e.g. Prettier's singleQuote rewriting `[data-theme="dark"]`).
+// (e.g. a formatter rewriting the quotes in `[data-theme="dark"]`).
 const extractBlock = (css: string, selector: RegExp): string => {
   const selectorIndex = css.search(selector);
   if (selectorIndex === -1) {
