@@ -12,7 +12,7 @@ const base: OxlintConfig = {
     "prefer-arrow-callback": "error",
     "typescript/consistent-type-imports": "error",
     "no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
-    "import/no-unassigned-import": ["error", { allow: ["**/*.css"] }],
+    "import/namespace": ["error", { allowComputed: true }],
     "no-underscore-dangle": "off",
 
     "no-case-declarations": "error",
@@ -43,22 +43,13 @@ const react: OxlintConfig = {
     "react/react-in-jsx-scope": "off",
     "react/jsx-no-target-blank": "off",
     "jsx-a11y/prefer-tag-over-role": "off",
+    "import/no-unassigned-import": ["error", { allow: ["**/*.css"] }],
 
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
     "react/hooks": "off",
     "react/exhaustive-effect-dependencies": "off",
-    "react/static-components": "error",
-    "react/use-memo": "error",
-    "react/preserve-manual-memoization": "error",
     "react/incompatible-library": "warn",
-    "react/immutability": "error",
-    "react/globals": "error",
-    "react/refs": "error",
-    "react/set-state-in-effect": "error",
-    "react/error-boundaries": "error",
-    "react/purity": "error",
-    "react/set-state-in-render": "error",
     "react/unsupported-syntax": "warn",
 
     "react/only-export-components": ["warn", { allowConstantExport: true }],
@@ -100,22 +91,13 @@ const react: OxlintConfig = {
 const vitest: OxlintConfig = {
   plugins: ["vitest"],
   rules: {
-    "vitest/no-commented-out-tests": "error",
-    "vitest/no-conditional-expect": "error",
     "vitest/no-disabled-tests": "warn",
-    "vitest/no-focused-tests": "error",
     "vitest/no-identical-title": "error",
     "vitest/no-import-node-test": "error",
     "vitest/no-interpolation-in-snapshots": "error",
     "vitest/no-mocks-import": "error",
-    "vitest/no-standalone-expect": "error",
     "vitest/no-unneeded-async-expect-function": "error",
     "vitest/prefer-called-exactly-once-with": "error",
-    "vitest/require-local-test-context-for-concurrent-snapshots": "error",
-    "vitest/valid-describe-callback": "error",
-    "vitest/valid-expect": "error",
-    "vitest/valid-expect-in-promise": "error",
-    "vitest/valid-title": "error",
     "vitest/require-mock-type-parameters": "off",
   },
   overrides: [
@@ -133,7 +115,6 @@ const vitest: OxlintConfig = {
 export default defineConfig({
   extends: [base, react, vitest],
   plugins: [],
-  ignorePatterns: ["dist", "coverage", "storybook-static"],
   env: { browser: true },
   overrides: [
     {

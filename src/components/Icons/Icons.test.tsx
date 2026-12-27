@@ -52,11 +52,7 @@ describe("icons barrel", () => {
   });
 
   it.each(entries.map(([name]) => name))("%s is exported from the package root", (name) => {
-    // oxlint-disable-next-line import/namespace
-    expect(pkg[name as keyof typeof pkg]).toBe(
-      // oxlint-disable-next-line import/namespace
-      icons[name as keyof typeof icons],
-    );
+    expect(pkg[name as keyof typeof pkg]).toBe(icons[name as keyof typeof icons]);
   });
 
   it("has no accessibility violations across every icon", async () => {
