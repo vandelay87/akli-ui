@@ -1,40 +1,40 @@
-import Button from '@components/Button'
-import ThemeToggle from '@components/ThemeToggle'
-import { useMeasuredHeightVar } from '@hooks/useMeasuredHeightVar'
-import type { FC } from 'react'
-import { Link as RouterLink, useLocation } from 'react-router-dom'
-import interactions from '../../styles/interactions.module.css'
-import { cx } from '../../utils/cx'
-import styles from './Header.module.css'
+import Button from "@components/Button";
+import ThemeToggle from "@components/ThemeToggle";
+import { useMeasuredHeightVar } from "@hooks/useMeasuredHeightVar";
+import type { FC } from "react";
+import { Link as RouterLink, useLocation } from "react-router-dom";
+
+import { cx } from "../../utils/cx";
+
+import interactions from "../../styles/interactions.module.css";
+import styles from "./Header.module.css";
 
 export interface HeaderLink {
-  label: string
-  to: string
+  label: string;
+  to: string;
 }
 
-export type HeaderVariant = 'public' | 'admin' | 'logged-out'
+export type HeaderVariant = "public" | "admin" | "logged-out";
 
 export interface HeaderProps {
   /** @default 'public' */
-  variant?: HeaderVariant
+  variant?: HeaderVariant;
   /** Wordmark text. @default 'Akli Aissat' */
-  brand?: string
-  brandTo?: string
+  brand?: string;
+  brandTo?: string;
   /** Nav links; the current page is derived from the URL, not a per-link flag. */
-  links?: HeaderLink[]
+  links?: HeaderLink[];
   /** Admin: signed-in email shown at right. */
-  email?: string
+  email?: string;
   /** Admin: renders the "Log out" button when set. */
-  onLogout?: () => void
-  className?: string
+  onLogout?: () => void;
+  className?: string;
 }
 
 const isLinkActive = (pathname: string, to: string) =>
-  to === '/'
-    ? pathname === '/'
-    : pathname === to || pathname.startsWith(`${to}/`)
+  to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
 
-const noLinks: HeaderLink[] = []
+const noLinks: HeaderLink[] = [];
 
 /**
  * The site's sticky top bar: wordmark, nav links and theme toggle, plus the
@@ -49,25 +49,25 @@ const noLinks: HeaderLink[] = []
  * targets, so a focused element is never hidden underneath it (WCAG 2.4.11).
  */
 const Header: FC<HeaderProps> = ({
-  variant = 'public',
-  brand = 'Akli Aissat',
-  brandTo = '/',
+  variant = "public",
+  brand = "Akli Aissat",
+  brandTo = "/",
   links = noLinks,
   email,
   onLogout,
   className: extraClassName,
 }) => {
-  const { pathname } = useLocation()
-  const headerRef = useMeasuredHeightVar('--header-height')
+  const { pathname } = useLocation();
+  const headerRef = useMeasuredHeightVar("--header-height");
 
   const className = cx(
     styles.header,
     styles.sticky,
-    variant === 'admin' && styles.admin,
-    extraClassName
-  )
+    variant === "admin" && styles.admin,
+    extraClassName,
+  );
 
-  const navLabel = variant === 'admin' ? 'Admin navigation' : 'Main navigation'
+  const navLabel = variant === "admin" ? "Admin navigation" : "Main navigation";
 
   const nav = links.length > 0 && (
     <nav aria-label={navLabel} className={styles.nav}>
@@ -76,36 +76,31 @@ const Header: FC<HeaderProps> = ({
           key={link.to}
           to={link.to}
           className={cx(styles.navLink, interactions.focusRing)}
-          aria-current={isLinkActive(pathname, link.to) ? 'page' : undefined}
+          aria-current={isLinkActive(pathname, link.to) ? "page" : undefined}
         >
           {link.label}
         </RouterLink>
       ))}
     </nav>
-  )
+  );
 
   return (
     <header ref={headerRef} className={className}>
       <div className={styles.inner}>
         <div className={styles.left}>
-          <RouterLink
-            to={brandTo}
-            className={cx(styles.brand, interactions.focusRing)}
-          >
+          <RouterLink to={brandTo} className={cx(styles.brand, interactions.focusRing)}>
             {brand}
           </RouterLink>
 
-          {variant === 'admin' && nav}
+          {variant === "admin" && nav}
         </div>
 
         <div className={styles.actions}>
-          {variant === 'public' && nav}
+          {variant === "public" && nav}
 
-          {variant === 'logged-out' && (
-            <span className={styles.loggedOutLabel}>Admin</span>
-          )}
+          {variant === "logged-out" && <span className={styles.loggedOutLabel}>Admin</span>}
 
-          {variant === 'admin' && (
+          {variant === "admin" && (
             <>
               {email && <span className={styles.email}>{email}</span>}
               {onLogout && (
@@ -120,7 +115,7 @@ const Header: FC<HeaderProps> = ({
         </div>
       </div>
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

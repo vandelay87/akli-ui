@@ -2,27 +2,23 @@
   "name": "@akli-dev/ui",
   "version": "3.0.0",
   "description": "Shared UI components and design tokens for akli.dev apps",
-  "type": "module",
-  "license": "MIT",
-  "packageManager": "pnpm@11.9.0",
-  "engines": {
-    "node": ">=24",
-    "npm": ">=11.5.1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vandelay87/akli-ui.git"
-  },
   "homepage": "https://github.com/vandelay87/akli-ui#readme",
   "bugs": {
     "url": "https://github.com/vandelay87/akli-ui/issues"
   },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vandelay87/akli-ui.git"
+  },
   "files": [
     "dist"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./dist/index.js"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -39,10 +35,9 @@
     "./fonts.css": "./dist/fonts.css",
     "./package.json": "./package.json"
   },
-  "sideEffects": [
-    "*.css",
-    "./dist/index.js"
-  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "lint": "oxlint --deny-warnings",
     "lint:fix": "oxlint --fix",
@@ -60,17 +55,6 @@
     "check:bundle-size": "size-limit",
     "check:css-tree-shaking": "node scripts/check-css-tree-shaking.ts",
     "changeset": "changeset"
-  },
-  "peerDependencies": {
-    "react": "^19",
-    "react-dom": "^19",
-    "react-router-dom": "^7",
-    "vite": "^8"
-  },
-  "peerDependenciesMeta": {
-    "vite": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.0",
@@ -105,5 +89,21 @@
     "vitest": "^4.1.11",
     "vitest-axe": "^0.1.0",
     "wait-on": "^9.1.0"
-  }
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "react-router-dom": "^7",
+    "vite": "^8"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11.5.1"
+  },
+  "packageManager": "pnpm@11.9.0"
 }

@@ -1,18 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import List, { ListItem } from './List'
+import List, { ListItem } from "./List";
 
 const meta = {
-  title: 'Components/List',
+  title: "Components/List",
   component: List,
   parameters: {
-    layout: 'padded',
+    layout: "padded",
   },
-} satisfies Meta<typeof List>
+} satisfies Meta<typeof List>;
 
-export default meta
+export default meta;
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => (
@@ -22,4 +22,4 @@ export const Default: Story = {
       <ListItem>Miso brown butter cookies</ListItem>
     </List>
   ),
-}
+};

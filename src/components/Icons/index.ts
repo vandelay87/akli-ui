@@ -1,2 +1,2 @@
-export * from './icons'
-export * from './iconGlyphs'
+export * from "./icons";
+export * from "./iconGlyphs";

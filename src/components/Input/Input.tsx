@@ -1,33 +1,35 @@
-import type { ChangeEvent, KeyboardEvent, ReactNode, Ref } from 'react'
-import interactions from '../../styles/interactions.module.css'
-import { cx } from '../../utils/cx'
-import styles from './Input.module.css'
+import type { ChangeEvent, KeyboardEvent, ReactNode, Ref } from "react";
+
+import { cx } from "../../utils/cx";
+
+import interactions from "../../styles/interactions.module.css";
+import styles from "./Input.module.css";
 
 export interface InputProps {
-  type?: string
-  value?: string
-  placeholder?: string
+  type?: string;
+  value?: string;
+  placeholder?: string;
   /** Error border + `aria-invalid`. @default false */
-  invalid?: boolean
-  disabled?: boolean
+  invalid?: boolean;
+  disabled?: boolean;
   /** Leading icon (e.g. search). */
-  prefixIcon?: ReactNode
+  prefixIcon?: ReactNode;
   /** Trailing node (e.g. clear button). */
-  suffix?: ReactNode
-  onChange?: (e: ChangeEvent<HTMLInputElement>) => void
-  onKeyDown?: (e: KeyboardEvent<HTMLInputElement>) => void
-  id?: string
-  name?: string
-  required?: boolean
-  autoComplete?: string
-  ariaLabel?: string
-  ariaDescribedBy?: string
-  className?: string
-  ref?: Ref<HTMLInputElement>
+  suffix?: ReactNode;
+  onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
+  onKeyDown?: (e: KeyboardEvent<HTMLInputElement>) => void;
+  id?: string;
+  name?: string;
+  required?: boolean;
+  autoComplete?: string;
+  ariaLabel?: string;
+  ariaDescribedBy?: string;
+  className?: string;
+  ref?: Ref<HTMLInputElement>;
 }
 
 const Input = ({
-  type = 'text',
+  type = "text",
   value,
   placeholder,
   invalid = false,
@@ -49,8 +51,8 @@ const Input = ({
     styles.field,
     interactions.fieldFocusRing,
     invalid && styles.invalid,
-    extraClassName
-  )
+    extraClassName,
+  );
 
   return (
     <div className={styles.wrapper}>
@@ -78,7 +80,7 @@ const Input = ({
       />
       {suffix && <span className={styles.suffix}>{suffix}</span>}
     </div>
-  )
-}
+  );
+};
 
-export default Input
+export default Input;

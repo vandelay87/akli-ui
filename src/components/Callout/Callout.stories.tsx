@@ -1,39 +1,37 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import Callout from './Callout'
+import Callout from "./Callout";
 
 const meta = {
-  title: 'Components/Callout',
+  title: "Components/Callout",
   component: Callout,
   parameters: {
-    layout: 'padded',
+    layout: "padded",
   },
-} satisfies Meta<typeof Callout>
+} satisfies Meta<typeof Callout>;
 
-export default meta
+export default meta;
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<typeof meta>;
 
 export const Tip: Story = {
   args: {
-    type: 'tip',
+    type: "tip",
     children:
-      'Use the `as` prop to render Typography as a semantic element that differs from its default.',
+      "Use the `as` prop to render Typography as a semantic element that differs from its default.",
   },
-}
+};
 
 export const Warning: Story = {
   args: {
-    type: 'warning',
-    children:
-      'Deleting this workspace removes all projects and cannot be undone.',
+    type: "warning",
+    children: "Deleting this workspace removes all projects and cannot be undone.",
   },
-}
+};
 
 export const Info: Story = {
   args: {
-    type: 'info',
-    children:
-      'Dark mode support was added in version 2.0 and requires the tokens.css stylesheet.',
+    type: "info",
+    children: "Dark mode support was added in version 2.0 and requires the tokens.css stylesheet.",
   },
-}
+};

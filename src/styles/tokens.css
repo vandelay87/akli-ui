@@ -14,11 +14,8 @@
   color-scheme: light;
 
   /* ── Typography ───────────────────────────────────────────── */
-  --font-sans:
-    'Geist', 'Geist Fallback', system-ui, -apple-system, 'Segoe UI', Roboto,
-    sans-serif;
-  --font-mono:
-    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: "Geist", "Geist Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* Font sizes */
   --font-size-xs: 0.6875rem; /* 11px — mono eyebrows, tags */
@@ -187,8 +184,8 @@
   --focus-ring-outline-width: 2px;
   --focus-ring-outline-style: solid;
   --focus-ring-outline-color: var(--color-primary);
-  --focus-ring-outline: var(--focus-ring-outline-width)
-    var(--focus-ring-outline-style) var(--focus-ring-outline-color); /* general interactive elements, see .focusRing */
+  --focus-ring-outline: var(--focus-ring-outline-width) var(--focus-ring-outline-style)
+    var(--focus-ring-outline-color); /* general interactive elements, see .focusRing */
   --focus-ring-outline-offset: 3px;
 
   /* ── Layout ───────────────────────────────────────────────── */
@@ -230,7 +227,7 @@
 }
 
 /* ── Dark mode overrides ────────────────────────────────────── */
-[data-theme='dark'] {
+[data-theme="dark"] {
   color-scheme: dark;
 
   --color-bg: #141310;

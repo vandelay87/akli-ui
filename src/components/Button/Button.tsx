@@ -1,39 +1,41 @@
-import type { ReactElement, ReactNode } from 'react'
-import interactions from '../../styles/interactions.module.css'
-import { cx } from '../../utils/cx'
-import styles from './Button.module.css'
+import type { ReactElement, ReactNode } from "react";
+
+import { cx } from "../../utils/cx";
+
+import interactions from "../../styles/interactions.module.css";
+import styles from "./Button.module.css";
 
 export interface ButtonProps {
-  onClick?: () => void
-  children: ReactNode
-  type?: 'button' | 'submit' | 'reset'
+  onClick?: () => void;
+  children: ReactNode;
+  type?: "button" | "submit" | "reset";
   /** Visual weight. @default 'solid' */
-  variant?: 'solid' | 'outline' | 'danger'
+  variant?: "solid" | "outline" | "danger";
   /** Corner treatment. `pill` for marketing CTAs, `rounded` for forms. @default 'rounded' */
-  shape?: 'rounded' | 'pill'
+  shape?: "rounded" | "pill";
   /** @default 'md' */
-  size?: 'sm' | 'md'
+  size?: "sm" | "md";
   /** Tints the `outline` variant's hover state red for destructive-but-secondary actions. Only meaningful combined with `variant="outline"`. @default undefined */
-  tone?: 'danger'
-  disabled?: boolean
+  tone?: "danger";
+  disabled?: boolean;
   /** Shows a spinner and blocks interaction. @default false */
-  loading?: boolean
-  iconLeft?: ReactNode
-  iconRight?: ReactNode
-  fullWidth?: boolean
-  ariaLabel?: string
-  ariaPressed?: 'true' | 'false'
-  ariaDescribedBy?: string
-  className?: string
+  loading?: boolean;
+  iconLeft?: ReactNode;
+  iconRight?: ReactNode;
+  fullWidth?: boolean;
+  ariaLabel?: string;
+  ariaPressed?: "true" | "false";
+  ariaDescribedBy?: string;
+  className?: string;
 }
 
 const Button = ({
   onClick,
   children,
-  type = 'button',
-  variant = 'solid',
-  shape = 'rounded',
-  size = 'md',
+  type = "button",
+  variant = "solid",
+  shape = "rounded",
+  size = "md",
   tone,
   disabled = false,
   loading = false,
@@ -51,11 +53,11 @@ const Button = ({
     styles[variant],
     styles[shape],
     styles[size],
-    tone === 'danger' && styles.toneDanger,
+    tone === "danger" && styles.toneDanger,
     fullWidth && styles.fullWidth,
     loading && styles.loading,
-    extraClassName
-  )
+    extraClassName,
+  );
 
   return (
     <button
@@ -79,14 +81,14 @@ const Button = ({
           {iconLeft}
         </span>
       )}
-      <span className={loading ? 'sr-only' : styles.label}>{children}</span>
+      <span className={loading ? "sr-only" : styles.label}>{children}</span>
       {iconRight && !loading && (
         <span className={styles.icon} aria-hidden="true">
           {iconRight}
         </span>
       )}
     </button>
-  )
-}
+  );
+};
 
-export default Button
+export default Button;

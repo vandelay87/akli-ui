@@ -1,11 +1,11 @@
-import type { FC, HTMLAttributes, ReactNode } from 'react'
+import type { FC, HTMLAttributes, ReactNode } from "react";
 
 export interface ListProps extends HTMLAttributes<HTMLUListElement> {
-  children?: ReactNode
+  children?: ReactNode;
 }
 
 export interface ListItemProps extends HTMLAttributes<HTMLLIElement> {
-  children?: ReactNode
+  children?: ReactNode;
 }
 
 // `list-style: none` (applied by callers via `className`) drops the implicit
@@ -17,13 +17,13 @@ export const ListItem: FC<ListItemProps> = ({ children, ...rest }) => (
   <li {...rest} role="listitem">
     {children}
   </li>
-)
+);
 
 const List: FC<ListProps> = ({ children, ...rest }) => (
   // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- not redundant, see comment above
   <ul {...rest} role="list">
     {children}
   </ul>
-)
+);
 
-export default List
+export default List;

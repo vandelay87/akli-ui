@@ -5,8 +5,9 @@
 // code and can be built as its own clean, minimal entry (see the
 // `vite-plugin` entry in vite.config.ts).
 
-import type { Plugin } from 'vite'
-import { themeBootstrapScript } from './theme/themeBootstrap'
+import type { Plugin } from "vite";
+
+import { themeBootstrapScript } from "./theme/themeBootstrap";
 
 // preloadFonts(): see docs/prds/akli-ui-package-and-storybook.md (Technical
 // Considerations → Performance) for the full "why": `@akli-dev/ui` ships its
@@ -36,8 +37,8 @@ import { themeBootstrapScript } from './theme/themeBootstrap'
 // most content, so preloading it would spend the browser's limited
 // preload-priority budget on a font that, unlike the sans face, isn't
 // typically visible before the user has scrolled to a code block.
-const GEIST_SANS_NAME_PATTERN = /geist-sans/i
-const WOFF2_EXTENSION_PATTERN = /\.woff2$/i
+const GEIST_SANS_NAME_PATTERN = /geist-sans/i;
+const WOFF2_EXTENSION_PATTERN = /\.woff2$/i;
 
 /**
  * Vite plugin for consuming apps: injects a `<link rel="preload">` for
@@ -65,29 +66,28 @@ export const preloadFonts = (): Plugin => {
   // Fresh closure per call — no module-scope mutable state — so two
   // consumers (or two builds in the same process, e.g. tests) never share
   // or clobber each other's resolved filename.
-  let base = '/'
-  let fontFileName: string | undefined
+  let base = "/";
+  let fontFileName: string | undefined;
 
   return {
-    name: '@akli-dev/ui:preload-fonts',
+    name: "@akli-dev/ui:preload-fonts",
 
     configResolved(config) {
-      base = config.base
+      base = config.base;
     },
 
     generateBundle(_options, bundle) {
       for (const asset of Object.values(bundle)) {
-        if (asset.type !== 'asset') continue
-        if (!WOFF2_EXTENSION_PATTERN.test(asset.fileName)) continue
+        if (asset.type !== "asset") continue;
+        if (!WOFF2_EXTENSION_PATTERN.test(asset.fileName)) continue;
 
         // `names` is the current (non-deprecated) field; `name` is kept as a
         // fallback for older Rollup/Rolldown builds that only populate it.
-        const originalNames =
-          asset.names.length > 0 ? asset.names : asset.name ? [asset.name] : []
+        const originalNames = asset.names.length > 0 ? asset.names : asset.name ? [asset.name] : [];
 
         if (originalNames.some((name) => GEIST_SANS_NAME_PATTERN.test(name))) {
-          fontFileName = asset.fileName
-          break
+          fontFileName = asset.fileName;
+          break;
         }
       }
 
@@ -105,23 +105,23 @@ export const preloadFonts = (): Plugin => {
         this.warn(
           "@akli-dev/ui/vite-plugin: preloadFonts() could not find the Geist Sans font asset in this build's output. " +
             "Did you forget to import '@akli-dev/ui/fonts.css'? If it is imported, the shipped font filename may have " +
-            "changed and no longer matches this plugin's GEIST_SANS_NAME_PATTERN. No preload link will be injected."
-        )
+            "changed and no longer matches this plugin's GEIST_SANS_NAME_PATTERN. No preload link will be injected.",
+        );
       }
     },
 
     transformIndexHtml() {
-      if (!fontFileName) return
+      if (!fontFileName) return;
 
-      const normalizedBase = base.endsWith('/') ? base : `${base}/`
+      const normalizedBase = base.endsWith("/") ? base : `${base}/`;
 
       return [
         {
-          tag: 'link',
+          tag: "link",
           attrs: {
-            rel: 'preload',
-            as: 'font',
-            type: 'font/woff2',
+            rel: "preload",
+            as: "font",
+            type: "font/woff2",
             crossorigin: true,
             href: `${normalizedBase}${fontFileName}`,
           },
@@ -129,12 +129,12 @@ export const preloadFonts = (): Plugin => {
           // preload as early in <head> as possible, which is the point of
           // preloading at all — the browser should discover and start
           // fetching the font before it otherwise would.
-          injectTo: 'head-prepend',
+          injectTo: "head-prepend",
         },
-      ]
+      ];
     },
-  }
-}
+  };
+};
 
 /**
  * Vite plugin for consuming apps: inlines `themeBootstrapScript` as the first
@@ -150,18 +150,18 @@ export const preloadFonts = (): Plugin => {
  * ```
  */
 export const bootstrapTheme = (): Plugin => ({
-  name: '@akli-dev/ui:bootstrap-theme',
+  name: "@akli-dev/ui:bootstrap-theme",
 
   transformIndexHtml: {
-    order: 'post',
+    order: "post",
     handler() {
       return [
         {
-          tag: 'script',
+          tag: "script",
           children: themeBootstrapScript,
-          injectTo: 'head-prepend',
+          injectTo: "head-prepend",
         },
-      ]
+      ];
     },
   },
-})
+});

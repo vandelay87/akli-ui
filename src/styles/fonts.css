@@ -15,36 +15,32 @@
    shared across all four instead of four separate ~29KB requests for
    identical bytes under different filenames. */
 @font-face {
-  font-family: 'Geist';
-  src: url('../assets/fonts/geist-sans-latin-variable.woff2?no-inline')
-    format('woff2');
+  font-family: "Geist";
+  src: url("../assets/fonts/geist-sans-latin-variable.woff2?no-inline") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Geist';
-  src: url('../assets/fonts/geist-sans-latin-variable.woff2?no-inline')
-    format('woff2');
+  font-family: "Geist";
+  src: url("../assets/fonts/geist-sans-latin-variable.woff2?no-inline") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Geist';
-  src: url('../assets/fonts/geist-sans-latin-variable.woff2?no-inline')
-    format('woff2');
+  font-family: "Geist";
+  src: url("../assets/fonts/geist-sans-latin-variable.woff2?no-inline") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Geist';
-  src: url('../assets/fonts/geist-sans-latin-variable.woff2?no-inline')
-    format('woff2');
+  font-family: "Geist";
+  src: url("../assets/fonts/geist-sans-latin-variable.woff2?no-inline") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -53,18 +49,16 @@
 /* ── JetBrains Mono ───────────────────────────────────────── */
 
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('../assets/fonts/jetbrains-mono-latin-400-normal.woff2?no-inline')
-    format('woff2');
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-latin-400-normal.woff2?no-inline") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('../assets/fonts/jetbrains-mono-latin-500-normal.woff2?no-inline')
-    format('woff2');
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-latin-500-normal.woff2?no-inline") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -78,8 +72,8 @@
    metrics via @capsizecss (the technique next/font's local fallback
    generation uses) — not guessed round numbers. */
 @font-face {
-  font-family: 'Geist Fallback';
-  src: local('Arial'), local('Helvetica'), local('Helvetica Neue');
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("Helvetica"), local("Helvetica Neue");
   ascent-override: 86.71%;
   descent-override: 20.73%;
   line-gap-override: 9.43%;

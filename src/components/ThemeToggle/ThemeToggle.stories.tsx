@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import ThemeToggle from './ThemeToggle'
+import ThemeToggle from "./ThemeToggle";
 
 const meta = {
-  title: 'Components/ThemeToggle',
+  title: "Components/ThemeToggle",
   component: ThemeToggle,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
-} satisfies Meta<typeof ThemeToggle>
+} satisfies Meta<typeof ThemeToggle>;
 
-export default meta
+export default meta;
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {}
+export const Default: Story = {};

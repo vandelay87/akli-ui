@@ -1,7 +1,8 @@
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { describe, expect, it } from "vitest";
 
 // vitest-axe runs in jsdom, and jsdom cannot evaluate color-contrast (no real
 // layout/rendering) — see tests/setup.ts's comment on the same limitation.
@@ -11,7 +12,7 @@ import { describe, expect, it } from 'vitest'
 // hardcoded snapshot of hex values), so an edit to a foreground *or*
 // background token that regresses contrast is caught automatically.
 
-const AA_NORMAL_TEXT_MIN = 4.5
+const AA_NORMAL_TEXT_MIN = 4.5;
 
 // ── WCAG 2.x contrast math ──────────────────────────────────────────────
 // Deliberately hand-rolled rather than pulling in a dependency for one
@@ -19,25 +20,25 @@ const AA_NORMAL_TEXT_MIN = 4.5
 // curve, relative luminance via the standard coefficients, then the
 // (L1+0.05)/(L2+0.05) ratio) — https://www.w3.org/TR/WCAG21/#contrast-minimum
 
-type Rgb = { r: number; g: number; b: number }
+type Rgb = { r: number; g: number; b: number };
 
 const srgbChannelToLinear = (channel: number): number => {
-  const c = channel / 255
-  return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
-}
+  const c = channel / 255;
+  return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+};
 
 const relativeLuminance = ({ r, g, b }: Rgb): number =>
   0.2126 * srgbChannelToLinear(r) +
   0.7152 * srgbChannelToLinear(g) +
-  0.0722 * srgbChannelToLinear(b)
+  0.0722 * srgbChannelToLinear(b);
 
 const contrastRatio = (a: Rgb, b: Rgb): number => {
-  const lumA = relativeLuminance(a)
-  const lumB = relativeLuminance(b)
-  const lighter = Math.max(lumA, lumB)
-  const darker = Math.min(lumA, lumB)
-  return (lighter + 0.05) / (darker + 0.05)
-}
+  const lumA = relativeLuminance(a);
+  const lumB = relativeLuminance(b);
+  const lighter = Math.max(lumA, lumB);
+  const darker = Math.min(lumA, lumB);
+  return (lighter + 0.05) / (darker + 0.05);
+};
 
 // Linear-interpolates each channel between `a` and `b`, weighted by `weight`
 // (0-1, fraction of `a`) — used by mixOpaqueColors below to mirror CSS
@@ -46,12 +47,12 @@ const mix = (a: Rgb, weight: number, b: Rgb): Rgb => ({
   r: a.r * weight + b.r * (1 - weight),
   g: a.g * weight + b.g * (1 - weight),
   b: a.b * weight + b.b * (1 - weight),
-})
+});
 
 // Mirrors `color-mix(in srgb, var(source) percent%, var(into))` for the
 // tokens.css/component pairs that mix two opaque tokens directly.
 const mixOpaqueColors = (source: Rgb, percent: number, into: Rgb): Rgb =>
-  mix(source, percent / 100, into)
+  mix(source, percent / 100, into);
 
 // ── tokens.css parsing ──────────────────────────────────────────────────
 // Reads the real file and extracts each theme's custom-property
@@ -60,95 +61,82 @@ const mixOpaqueColors = (source: Rgb, percent: number, into: Rgb): Rgb =>
 // regression guard: it reflects whatever tokens.css currently says, not a
 // copy frozen at the time this test was written.
 
-const tokensCssPath = join(
-  dirname(fileURLToPath(import.meta.url)),
-  'tokens.css'
-)
-const tokensCss = readFileSync(tokensCssPath, 'utf-8')
+const tokensCssPath = join(dirname(fileURLToPath(import.meta.url)), "tokens.css");
+const tokensCss = readFileSync(tokensCssPath, "utf-8");
 
 // A pattern, not a literal, so the lookup doesn't depend on formatting
 // (e.g. Prettier's singleQuote rewriting `[data-theme="dark"]`).
 const extractBlock = (css: string, selector: RegExp): string => {
-  const selectorIndex = css.search(selector)
+  const selectorIndex = css.search(selector);
   if (selectorIndex === -1) {
-    throw new Error(`tokens.css: could not find selector ${selector}`)
+    throw new Error(`tokens.css: could not find selector ${selector}`);
   }
-  const braceOpen = css.indexOf('{', selectorIndex)
+  const braceOpen = css.indexOf("{", selectorIndex);
   // None of :root's or [data-theme="dark"]'s declarations contain nested
   // braces, so the first line that is just "}" closes the block.
   // Relies on tokens.css's convention of an unindented top-level "}" vs. indented nested braces.
-  const braceClose = css.indexOf('\n}', braceOpen)
-  return css.slice(braceOpen + 1, braceClose)
-}
+  const braceClose = css.indexOf("\n}", braceOpen);
+  return css.slice(braceOpen + 1, braceClose);
+};
 
 const parseDeclarations = (block: string): Map<string, string> => {
-  const declarations = new Map<string, string>()
-  const declarationPattern = /--([a-zA-Z0-9-]+):\s*([^;]+);/g
-  let match: RegExpExecArray | null
+  const declarations = new Map<string, string>();
+  const declarationPattern = /--([a-zA-Z0-9-]+):\s*([^;]+);/g;
+  let match: RegExpExecArray | null;
   while ((match = declarationPattern.exec(block)) !== null) {
-    const [, name, rawValue] = match
-    declarations.set(name, rawValue.trim())
+    const [, name, rawValue] = match;
+    declarations.set(name, rawValue.trim());
   }
-  return declarations
-}
+  return declarations;
+};
 
-const VAR_REFERENCE_PATTERN = /^var\(--([a-zA-Z0-9-]+)\)$/
+const VAR_REFERENCE_PATTERN = /^var\(--([a-zA-Z0-9-]+)\)$/;
 
 // Resolves a token's raw value, following var(--x) references within the
 // same theme block (e.g. --color-text-faint-on-field: var(--color-text-faint)
 // in light mode, --color-success-on-tint: var(--color-success) in dark mode).
-const resolveRawValue = (
-  declarations: Map<string, string>,
-  tokenName: string
-): string => {
-  const seen = new Set<string>()
-  let current = tokenName
+const resolveRawValue = (declarations: Map<string, string>, tokenName: string): string => {
+  const seen = new Set<string>();
+  let current = tokenName;
   for (;;) {
     if (seen.has(current)) {
-      throw new Error(
-        `tokens.css: circular var() reference resolving --${tokenName}`
-      )
+      throw new Error(`tokens.css: circular var() reference resolving --${tokenName}`);
     }
-    seen.add(current)
-    const rawValue = declarations.get(current)
+    seen.add(current);
+    const rawValue = declarations.get(current);
     if (rawValue === undefined) {
-      throw new Error(`tokens.css: no declaration found for --${current}`)
+      throw new Error(`tokens.css: no declaration found for --${current}`);
     }
-    const varMatch = VAR_REFERENCE_PATTERN.exec(rawValue)
+    const varMatch = VAR_REFERENCE_PATTERN.exec(rawValue);
     if (!varMatch) {
-      return rawValue
+      return rawValue;
     }
-    current = varMatch[1]
+    current = varMatch[1];
   }
-}
+};
 
-const HEX_PATTERN = /^#([0-9a-fA-F]{6})$/
+const HEX_PATTERN = /^#([0-9a-fA-F]{6})$/;
 
-const resolveOpaqueColor = (
-  declarations: Map<string, string>,
-  tokenName: string
-): Rgb => {
-  const rawValue = resolveRawValue(declarations, tokenName)
-  const hexMatch = HEX_PATTERN.exec(rawValue)
+const resolveOpaqueColor = (declarations: Map<string, string>, tokenName: string): Rgb => {
+  const rawValue = resolveRawValue(declarations, tokenName);
+  const hexMatch = HEX_PATTERN.exec(rawValue);
   if (hexMatch) {
-    const hex = hexMatch[1]
+    const hex = hexMatch[1];
     return {
       r: parseInt(hex.slice(0, 2), 16),
       g: parseInt(hex.slice(2, 4), 16),
       b: parseInt(hex.slice(4, 6), 16),
-    }
+    };
   }
   throw new Error(
-    `tokens.css: --${tokenName} resolved to ${JSON.stringify(rawValue)}, expected an opaque #RRGGBB hex value`
-  )
-}
+    `tokens.css: --${tokenName} resolved to ${JSON.stringify(rawValue)}, expected an opaque #RRGGBB hex value`,
+  );
+};
 
-const rootDeclarations = parseDeclarations(
-  extractBlock(tokensCss, /:root\s*\{/)
-)
+const rootDeclarations = parseDeclarations(extractBlock(tokensCss, /:root\s*\{/));
 const darkDeclarations = parseDeclarations(
-  extractBlock(tokensCss, /\[data-theme=["']dark["']\]\s*\{/)
-)
+  extractBlock(tokensCss, /\[data-theme=["']dark["']\]\s*\{/),
+);
 
 // ── Documented pairs ─────────────────────────────────────────────────────
 // Every pair below corresponds to a "WCAG AA override" comment (or, for
@@ -176,12 +164,12 @@ const darkDeclarations = parseDeclarations(
 // than an approximated backdrop.
 type ColorMixBackground = {
   /** Token mixed in as the color-mix() foreground percentage, e.g. 'color-primary'. */
-  source: string
+  source: string;
   /** The color-mix() percentage for `source` (0-100). */
-  percent: number
+  percent: number;
   /** Token mixed in as the color-mix() base/remainder, e.g. 'color-surface'. */
-  into: string
-}
+  into: string;
+};
 
 // Discriminated union of the three mutually-exclusive ways a documented
 // pair's background can be described. Keying on `kind` (rather than three
@@ -190,39 +178,36 @@ type ColorMixBackground = {
 // exhaustively instead of relying on non-null assertions.
 type Background =
   // A single named opaque token, e.g. --color-bg.
-  | { kind: 'solid'; token: string }
+  | { kind: "solid"; token: string }
   // A CSS color-mix() of two opaque tokens, e.g. Callout's `.info` background.
-  | ({ kind: 'colorMix' } & ColorMixBackground)
+  | ({ kind: "colorMix" } & ColorMixBackground);
 
 type PairSpec = {
-  label: string
-  foreground: string
-  background: Background
-}
+  label: string;
+  foreground: string;
+  background: Background;
+};
 
-type DocumentedPair = Omit<PairSpec, 'label'> & {
-  name: string
-  declarations: Map<string, string>
-}
+type DocumentedPair = Omit<PairSpec, "label"> & {
+  name: string;
+  declarations: Map<string, string>;
+};
 
 // Resolves a pair's background to a concrete opaque Rgb, per Background's
 // `kind`. Exhaustive over the union (TypeScript flags a missing case as a
 // non-returning branch), so no `!` assertions are needed anywhere here.
-const resolveBackground = (
-  declarations: Map<string, string>,
-  background: Background
-): Rgb => {
+const resolveBackground = (declarations: Map<string, string>, background: Background): Rgb => {
   switch (background.kind) {
-    case 'solid':
-      return resolveOpaqueColor(declarations, background.token)
-    case 'colorMix':
+    case "solid":
+      return resolveOpaqueColor(declarations, background.token);
+    case "colorMix":
       return mixOpaqueColors(
         resolveOpaqueColor(declarations, background.source),
         background.percent,
-        resolveOpaqueColor(declarations, background.into)
-      )
+        resolveOpaqueColor(declarations, background.into),
+      );
   }
-}
+};
 
 // One entry per documented pairing — independent of theme. Crossed with
 // `themes` below to produce both the light and dark test cases, so adding a
@@ -230,43 +215,43 @@ const resolveBackground = (
 // to remember to duplicate it into a second, hand-maintained list.
 const pairSpecs: PairSpec[] = [
   {
-    label: '--color-text-faint on --color-bg',
-    foreground: 'color-text-faint',
-    background: { kind: 'solid', token: 'color-bg' },
+    label: "--color-text-faint on --color-bg",
+    foreground: "color-text-faint",
+    background: { kind: "solid", token: "color-bg" },
   },
   {
-    label: '--color-text-faint-on-surface on --color-surface',
-    foreground: 'color-text-faint-on-surface',
-    background: { kind: 'solid', token: 'color-surface' },
+    label: "--color-text-faint-on-surface on --color-surface",
+    foreground: "color-text-faint-on-surface",
+    background: { kind: "solid", token: "color-surface" },
   },
   {
-    label: '--color-text-faint-on-field on --color-field',
-    foreground: 'color-text-faint-on-field',
-    background: { kind: 'solid', token: 'color-field' },
+    label: "--color-text-faint-on-field on --color-field",
+    foreground: "color-text-faint-on-field",
+    background: { kind: "solid", token: "color-field" },
   },
   {
     // See file-top comment for rationale (issue #24); same pattern as
     // --color-primary-on-tint below.
     label:
-      '--color-success-on-tint on Callout .tip background (color-mix(--color-success 6%, --color-surface))',
-    foreground: 'color-success-on-tint',
+      "--color-success-on-tint on Callout .tip background (color-mix(--color-success 6%, --color-surface))",
+    foreground: "color-success-on-tint",
     background: {
-      kind: 'colorMix',
-      source: 'color-success',
+      kind: "colorMix",
+      source: "color-success",
       percent: 6,
-      into: 'color-surface',
+      into: "color-surface",
     },
   },
   {
     // Same rationale as --color-success-on-tint above (issue #24).
     label:
-      '--color-warning-on-tint on Callout .warning background (color-mix(--color-warning 6%, --color-surface))',
-    foreground: 'color-warning-on-tint',
+      "--color-warning-on-tint on Callout .warning background (color-mix(--color-warning 6%, --color-surface))",
+    foreground: "color-warning-on-tint",
     background: {
-      kind: 'colorMix',
-      source: 'color-warning',
+      kind: "colorMix",
+      source: "color-warning",
       percent: 6,
-      into: 'color-surface',
+      into: "color-surface",
     },
   },
   {
@@ -276,21 +261,21 @@ const pairSpecs: PairSpec[] = [
     // against the actual color-mix() formula `.info` uses, via `colorMix`,
     // rather than an approximated composited rgba backdrop.
     label:
-      '--color-primary-on-tint on .info background (color-mix(--color-primary 6%, --color-surface))',
-    foreground: 'color-primary-on-tint',
+      "--color-primary-on-tint on .info background (color-mix(--color-primary 6%, --color-surface))",
+    foreground: "color-primary-on-tint",
     background: {
-      kind: 'colorMix',
-      source: 'color-primary',
+      kind: "colorMix",
+      source: "color-primary",
       percent: 6,
-      into: 'color-surface',
+      into: "color-surface",
     },
   },
-]
+];
 
 const themes: { prefix: string; declarations: Map<string, string> }[] = [
-  { prefix: 'light', declarations: rootDeclarations },
-  { prefix: 'dark', declarations: darkDeclarations },
-]
+  { prefix: "light", declarations: rootDeclarations },
+  { prefix: "dark", declarations: darkDeclarations },
+];
 
 const documentedPairs: DocumentedPair[] = pairSpecs.flatMap((spec) =>
   themes.map((theme) => ({
@@ -298,19 +283,16 @@ const documentedPairs: DocumentedPair[] = pairSpecs.flatMap((spec) =>
     declarations: theme.declarations,
     foreground: spec.foreground,
     background: spec.background,
-  }))
-)
+  })),
+);
 
-describe('tokens.css contrast ratios', () => {
-  it.each(documentedPairs)(
-    '$name meets the WCAG AA normal-text minimum (4.5:1)',
-    (pair) => {
-      const fg = resolveOpaqueColor(pair.declarations, pair.foreground)
-      const bg = resolveBackground(pair.declarations, pair.background)
+describe("tokens.css contrast ratios", () => {
+  it.each(documentedPairs)("$name meets the WCAG AA normal-text minimum (4.5:1)", (pair) => {
+    const fg = resolveOpaqueColor(pair.declarations, pair.foreground);
+    const bg = resolveBackground(pair.declarations, pair.background);
 
-      const ratio = contrastRatio(fg, bg)
+    const ratio = contrastRatio(fg, bg);
 
-      expect(ratio).toBeGreaterThanOrEqual(AA_NORMAL_TEXT_MIN)
-    }
-  )
-})
+    expect(ratio).toBeGreaterThanOrEqual(AA_NORMAL_TEXT_MIN);
+  });
+});

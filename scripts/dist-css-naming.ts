@@ -20,5 +20,4 @@
 // already-compiled hashes (`_button_88dh1_6`) intact: re-entering a
 // consumer's own CSS Modules pipeline would re-hash them and break the
 // pairing with `Button.module.js`.
-export const stripModuleCssInfix = (name: string): string =>
-  name.replace(/\.module\.css$/, '.css')
+export const stripModuleCssInfix = (name: string): string => name.replace(/\.module\.css$/, ".css");

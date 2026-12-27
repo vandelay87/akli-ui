@@ -1,7 +1,9 @@
-import type { CSSProperties, FC } from 'react'
-import interactions from '../../styles/interactions.module.css'
-import { cx } from '../../utils/cx'
-import styles from './Skeleton.module.css'
+import type { CSSProperties, FC } from "react";
+
+import { cx } from "../../utils/cx";
+
+import interactions from "../../styles/interactions.module.css";
+import styles from "./Skeleton.module.css";
 
 export interface SkeletonProps {
   /**
@@ -10,16 +12,16 @@ export interface SkeletonProps {
    * the surrounding font tall, so it matches the text it stands in for.
    * @default 'rect'
    */
-  shape?: 'rect' | 'circle' | 'text'
+  shape?: "rect" | "circle" | "text";
   /** CSS length. Defaults to the container's width (except `circle`). */
-  width?: string
+  width?: string;
   /** CSS length. Ignored by `text`, which takes one line's height. */
-  height?: string
+  height?: string;
   /** CSS aspect ratio, as on `Image` (e.g. `"16/9"`). */
-  aspectRatio?: string
+  aspectRatio?: string;
   /** CSS border-radius, overriding the shape's default. */
-  radius?: string
-  className?: string
+  radius?: string;
+  className?: string;
 }
 
 /**
@@ -28,7 +30,7 @@ export interface SkeletonProps {
  * the loading region keeps its own on-screen status line.
  */
 const Skeleton: FC<SkeletonProps> = ({
-  shape = 'rect',
+  shape = "rect",
   width,
   height,
   aspectRatio,
@@ -37,23 +39,18 @@ const Skeleton: FC<SkeletonProps> = ({
 }) => (
   <span
     aria-hidden="true"
-    className={cx(
-      styles.skeleton,
-      styles[shape],
-      interactions.shimmer,
-      className
-    )}
+    className={cx(styles.skeleton, styles[shape], interactions.shimmer, className)}
     style={
       {
         width,
-        height: shape === 'text' ? undefined : height,
+        height: shape === "text" ? undefined : height,
         aspectRatio,
         // A variable, not borderRadius: `text` derives its band's rounding
         // from it (see Skeleton.module.css).
-        '--skeleton-radius': radius,
+        "--skeleton-radius": radius,
       } as CSSProperties
     }
   />
-)
+);
 
-export default Skeleton
+export default Skeleton;
