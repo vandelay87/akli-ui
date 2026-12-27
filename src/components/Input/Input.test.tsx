@@ -1,126 +1,112 @@
-import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
-import { expectNoA11yViolations } from '../../../tests/setup'
-import Input from './Input'
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
 
-describe('Input', () => {
-  it('renders a textbox with the given value and placeholder', () => {
-    render(<Input value="hello" placeholder="Type here" onChange={vi.fn()} />)
+import { expectNoA11yViolations } from "../../../tests/setup";
+import Input from "./Input";
 
-    const input = screen.getByPlaceholderText('Type here')
-    expect(input).toBeInTheDocument()
-    expect(input).toHaveValue('hello')
-  })
+describe("Input", () => {
+  it("renders a textbox with the given value and placeholder", () => {
+    render(<Input value="hello" placeholder="Type here" onChange={vi.fn()} />);
 
-  it('fires onChange when the user types', async () => {
-    const user = userEvent.setup()
-    const onChange = vi.fn()
-    render(<Input value="" placeholder="Type here" onChange={onChange} />)
+    const input = screen.getByPlaceholderText("Type here");
+    expect(input).toBeInTheDocument();
+    expect(input).toHaveValue("hello");
+  });
 
-    await user.type(screen.getByPlaceholderText('Type here'), 'a')
+  it("fires onChange when the user types", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Input value="" placeholder="Type here" onChange={onChange} />);
 
-    expect(onChange).toHaveBeenCalled()
-  })
+    await user.type(screen.getByPlaceholderText("Type here"), "a");
+
+    expect(onChange).toHaveBeenCalled();
+  });
 
   it('sets aria-invalid="true" when invalid is true', () => {
-    render(<Input value="" ariaLabel="Email" invalid onChange={vi.fn()} />)
+    render(<Input value="" ariaLabel="Email" invalid onChange={vi.fn()} />);
 
-    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
-      'aria-invalid',
-      'true'
-    )
-  })
+    expect(screen.getByRole("textbox", { name: "Email" })).toHaveAttribute("aria-invalid", "true");
+  });
 
-  it('does not set aria-invalid when invalid is false or omitted', () => {
-    render(<Input value="" ariaLabel="Email" onChange={vi.fn()} />)
+  it("does not set aria-invalid when invalid is false or omitted", () => {
+    render(<Input value="" ariaLabel="Email" onChange={vi.fn()} />);
 
-    expect(screen.getByRole('textbox', { name: 'Email' })).not.toHaveAttribute(
-      'aria-invalid'
-    )
-  })
+    expect(screen.getByRole("textbox", { name: "Email" })).not.toHaveAttribute("aria-invalid");
+  });
 
-  it('disables the input when disabled is passed', () => {
-    render(<Input value="" ariaLabel="Email" disabled onChange={vi.fn()} />)
+  it("disables the input when disabled is passed", () => {
+    render(<Input value="" ariaLabel="Email" disabled onChange={vi.fn()} />);
 
-    expect(screen.getByRole('textbox', { name: 'Email' })).toBeDisabled()
-  })
+    expect(screen.getByRole("textbox", { name: "Email" })).toBeDisabled();
+  });
 
-  it('renders a prefixIcon when passed', () => {
+  it("renders a prefixIcon when passed", () => {
     render(
       <Input
         value=""
         ariaLabel="Search"
         prefixIcon={<span>search-icon</span>}
         onChange={vi.fn()}
-      />
-    )
+      />,
+    );
 
-    expect(screen.getByText('search-icon')).toBeInTheDocument()
-  })
+    expect(screen.getByText("search-icon")).toBeInTheDocument();
+  });
 
-  it('renders a suffix when passed', () => {
+  it("renders a suffix when passed", () => {
     render(
-      <Input
-        value=""
-        ariaLabel="Search"
-        suffix={<button>Clear</button>}
-        onChange={vi.fn()}
-      />
-    )
+      <Input value="" ariaLabel="Search" suffix={<button>Clear</button>} onChange={vi.fn()} />,
+    );
 
-    expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument()
-  })
+    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
+  });
 
-  it('produces the expected accessible name via ariaLabel', () => {
-    render(<Input value="" ariaLabel="Email address" onChange={vi.fn()} />)
+  it("produces the expected accessible name via ariaLabel", () => {
+    render(<Input value="" ariaLabel="Email address" onChange={vi.fn()} />);
 
-    expect(screen.getByLabelText('Email address')).toBeInTheDocument()
-  })
+    expect(screen.getByLabelText("Email address")).toBeInTheDocument();
+  });
 
-  it('produces the expected accessible description via ariaDescribedBy', () => {
+  it("produces the expected accessible description via ariaDescribedBy", () => {
     render(
       <>
-        <Input
-          value=""
-          ariaLabel="Email"
-          ariaDescribedBy="email-hint"
-          onChange={vi.fn()}
-        />
+        <Input value="" ariaLabel="Email" ariaDescribedBy="email-hint" onChange={vi.fn()} />
         <span id="email-hint">We will never share your email</span>
-      </>
-    )
+      </>,
+    );
 
     expect(
-      screen.getByRole('textbox', {
-        description: 'We will never share your email',
-      })
-    ).toBeInTheDocument()
-  })
+      screen.getByRole("textbox", {
+        description: "We will never share your email",
+      }),
+    ).toBeInTheDocument();
+  });
 
-  it('associates a label via id when a <label htmlFor> is used', () => {
+  it("associates a label via id when a <label htmlFor> is used", () => {
     render(
       <>
         <label htmlFor="username">Username</label>
         <Input id="username" value="" onChange={vi.fn()} />
-      </>
-    )
+      </>,
+    );
 
-    expect(screen.getByLabelText('Username')).toBeInTheDocument()
-  })
+    expect(screen.getByLabelText("Username")).toBeInTheDocument();
+  });
 
-  it('renders a labeled input with no detectable axe violations', async () => {
+  it("renders a labeled input with no detectable axe violations", async () => {
     const { container } = render(
       <>
         <label htmlFor="email">Email</label>
         <Input id="email" value="" onChange={vi.fn()} />
-      </>
-    )
+      </>,
+    );
 
-    await expectNoA11yViolations(container)
-  })
+    await expectNoA11yViolations(container);
+  });
 
-  it('renders the invalid state with no detectable axe violations', async () => {
+  it("renders the invalid state with no detectable axe violations", async () => {
     const { container } = render(
       <>
         <label htmlFor="email-invalid">Email</label>
@@ -132,9 +118,9 @@ describe('Input', () => {
           onChange={vi.fn()}
         />
         <span id="email-invalid-hint">Enter a valid email address</span>
-      </>
-    )
+      </>,
+    );
 
-    await expectNoA11yViolations(container)
-  })
-})
+    await expectNoA11yViolations(container);
+  });
+});

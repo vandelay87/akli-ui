@@ -1,65 +1,57 @@
-import { usePreloadImage } from '@hooks/usePreloadImage'
-import {
-  useState,
-  useEffect,
-  useRef,
-  FC,
-  ImgHTMLAttributes,
-  ReactEventHandler,
-} from 'react'
-import { cx } from '../../utils/cx'
-import { iconWarning } from '../Icons'
-import Skeleton from '../Skeleton'
-import styles from './Image.module.css'
+import { usePreloadImage } from "@hooks/usePreloadImage";
+import type { FC, ImgHTMLAttributes, ReactEventHandler } from "react";
+import { useState, useEffect, useRef } from "react";
 
-const DEFAULT_RESPONSIVE_SIZES =
-  '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+import { cx } from "../../utils/cx";
+import { iconWarning } from "../Icons";
+import Skeleton from "../Skeleton";
 
-export interface ImageProps extends Omit<
-  ImgHTMLAttributes<HTMLImageElement>,
-  'src' | 'alt'
-> {
-  src: string
-  alt: string
-  priority?: boolean
-  sizes?: string
-  aspectRatio?: string
-  objectFit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down'
-  objectPosition?: string
-  fallbackSrc?: string
-  onLoad?: ReactEventHandler<HTMLImageElement>
+import styles from "./Image.module.css";
+
+const DEFAULT_RESPONSIVE_SIZES = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw";
+
+export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> {
+  src: string;
+  alt: string;
+  priority?: boolean;
+  sizes?: string;
+  aspectRatio?: string;
+  objectFit?: "cover" | "contain" | "fill" | "none" | "scale-down";
+  objectPosition?: string;
+  fallbackSrc?: string;
+  onLoad?: ReactEventHandler<HTMLImageElement>;
   /**
    * Fires on every failed attempt: once for `src`, and again for
    * `fallbackSrc` if that fails too.
    */
-  onError?: ReactEventHandler<HTMLImageElement>
-  className?: string
-  containerClassName?: string
+  onError?: ReactEventHandler<HTMLImageElement>;
+  className?: string;
+  containerClassName?: string;
   /** Sets the native `loading` attribute; ignored when `priority` is set. */
-  lazy?: boolean
-  caption?: string
-  maxWidth?: string
+  lazy?: boolean;
+  caption?: string;
+  maxWidth?: string;
 }
 
 type LoadStatus = {
-  source: 'src' | 'fallback'
-  phase: 'loading' | 'loaded' | 'error'
-}
+  source: "src" | "fallback";
+  phase: "loading" | "loaded" | "error";
+};
 
 const toLoaded = (status: LoadStatus): LoadStatus =>
-  status.phase === 'loaded' ? status : { ...status, phase: 'loaded' }
+  status.phase === "loaded" ? status : { ...status, phase: "loaded" };
 
 type ImageFrameProps = Omit<
   ImageProps,
-  'aspectRatio' | 'containerClassName' | 'caption' | 'maxWidth'
->
+  "aspectRatio" | "containerClassName" | "caption" | "maxWidth"
+>;
 
 const ImageFrame: FC<ImageFrameProps> = ({
   src,
   alt,
   priority,
-  objectFit = 'cover',
-  objectPosition = 'center',
+  objectFit = "cover",
+  objectPosition = "center",
   fallbackSrc,
   onLoad,
   onError,
@@ -69,43 +61,43 @@ const ImageFrame: FC<ImageFrameProps> = ({
   ...imgProps
 }) => {
   const [status, setStatus] = useState<LoadStatus>({
-    source: 'src',
-    phase: 'loading',
-  })
-  const imgRef = useRef<HTMLImageElement>(null)
+    source: "src",
+    phase: "loading",
+  });
+  const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
-      setStatus(toLoaded)
+      setStatus(toLoaded);
     }
-  }, [])
+  }, []);
 
   const handleLoad: ReactEventHandler<HTMLImageElement> = (event) => {
-    setStatus(toLoaded)
-    onLoad?.(event)
-  }
+    setStatus(toLoaded);
+    onLoad?.(event);
+  };
 
   const handleError: ReactEventHandler<HTMLImageElement> = (event) => {
-    if (status.source === 'src' && fallbackSrc && fallbackSrc !== src) {
-      setStatus({ source: 'fallback', phase: 'loading' })
+    if (status.source === "src" && fallbackSrc && fallbackSrc !== src) {
+      setStatus({ source: "fallback", phase: "loading" });
     } else {
-      setStatus((current) => ({ ...current, phase: 'error' }))
+      setStatus((current) => ({ ...current, phase: "error" }));
     }
-    onError?.(event)
-  }
+    onError?.(event);
+  };
 
-  const currentSrc = status.source === 'fallback' ? fallbackSrc : src
+  const currentSrc = status.source === "fallback" ? fallbackSrc : src;
 
   return (
     <>
-      {status.phase === 'loading' && (
+      {status.phase === "loading" && (
         <div className={styles.placeholderOverlay} aria-hidden="true">
           {/* radius 0: `.container` already clips to its own rounded border. */}
           <Skeleton shape="rect" height="100%" radius="0" />
         </div>
       )}
 
-      {status.phase === 'error' && (
+      {status.phase === "error" && (
         <div className={styles.errorOverlay} role="alert" aria-live="polite">
           <div className={styles.errorContent}>
             <div className={styles.errorIcon}>{iconWarning}</div>
@@ -119,63 +111,54 @@ const ImageFrame: FC<ImageFrameProps> = ({
         ref={imgRef}
         src={currentSrc}
         alt={alt}
-        className={cx(
-          styles.image,
-          status.phase === 'loaded' && styles.loaded,
-          className
-        )}
+        className={cx(styles.image, status.phase === "loaded" && styles.loaded, className)}
         style={{ ...style, objectFit, objectPosition }}
         onLoad={handleLoad}
         onError={handleError}
-        loading={priority || !lazy ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : 'auto'}
+        loading={priority || !lazy ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         decoding="async"
       />
     </>
-  )
-}
+  );
+};
 
 const Image: FC<ImageProps> = ({
   priority = false,
-  aspectRatio = 'auto',
+  aspectRatio = "auto",
   containerClassName,
   caption,
   maxWidth,
   ...frameProps
 }) => {
-  const { src, srcSet, sizes } = frameProps
-  const effectiveSizes = srcSet ? sizes || DEFAULT_RESPONSIVE_SIZES : sizes
+  const { src, srcSet, sizes } = frameProps;
+  const effectiveSizes = srcSet ? sizes || DEFAULT_RESPONSIVE_SIZES : sizes;
 
   usePreloadImage(priority ? src : undefined, {
-    fetchPriority: priority ? 'high' : 'auto',
+    fetchPriority: priority ? "high" : "auto",
     srcSet,
     sizes: effectiveSizes,
-  })
+  });
 
   return (
     <figure
       className={cx(styles.figure, containerClassName)}
       style={{
         maxWidth: maxWidth ?? undefined,
-        marginInline: maxWidth ? 'auto' : '0',
+        marginInline: maxWidth ? "auto" : "0",
       }}
     >
       <div
         className={styles.container}
         style={{
-          aspectRatio: aspectRatio !== 'auto' ? aspectRatio : undefined,
+          aspectRatio: aspectRatio !== "auto" ? aspectRatio : undefined,
         }}
       >
-        <ImageFrame
-          key={src}
-          {...frameProps}
-          priority={priority}
-          sizes={effectiveSizes}
-        />
+        <ImageFrame key={src} {...frameProps} priority={priority} sizes={effectiveSizes} />
       </div>
       {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
     </figure>
-  )
-}
+  );
+};
 
-export default Image
+export default Image;

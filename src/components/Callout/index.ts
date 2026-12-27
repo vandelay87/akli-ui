@@ -1,2 +1,2 @@
-export { default } from './Callout'
-export type { CalloutProps } from './Callout'
+export { default } from "./Callout";
+export type { CalloutProps } from "./Callout";

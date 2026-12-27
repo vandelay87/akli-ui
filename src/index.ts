@@ -17,7 +17,7 @@
 // keeps bundlers from tree-shaking away a JS import with no bindings).
 // Matches how personal-website's own entry CSS (src/index.css) pulls
 // in the same file: `@import './styles/animations.css'`.
-import './styles/animations.css'
+import "./styles/animations.css";
 
 // Plain relative specifiers on purpose, not the `@components`/`@hooks`
 // aliases (see vite.config.ts's tsconfig `paths` / resolve.alias entries) —
@@ -37,39 +37,35 @@ import './styles/animations.css'
 // inspected dist/) that files reached only via this barrel's re-export, not
 // unplugin-dts's own entries, aren't subject to the same rewrite bug. Just
 // don't reach for either alias in this file specifically.
-export { default as Button } from './components/Button'
-export type { ButtonProps } from './components/Button/Button'
-export { default as Typography } from './components/Typography'
-export { default as Link } from './components/Link'
-export type { LinkProps } from './components/Link/Link'
-export { default as Input } from './components/Input'
-export type { InputProps } from './components/Input/Input'
-export { default as Card } from './components/Card'
-export type { CardProps } from './components/Card/Card'
-export { default as Header } from './components/Header'
-export type {
-  HeaderLink,
-  HeaderProps,
-  HeaderVariant,
-} from './components/Header/Header'
-export { default as Footer } from './components/Footer'
-export type { FooterProps } from './components/Footer/Footer'
-export { default as ThemeToggle } from './components/ThemeToggle'
-export { themeBootstrapScript } from './theme/themeBootstrap'
-export type { Theme } from './theme/theme'
-export { default as Callout } from './components/Callout'
-export type { CalloutProps } from './components/Callout/Callout'
-export { default as Grid } from './components/Grid'
-export { default as Image } from './components/Image'
-export type { ImageProps } from './components/Image/Image'
-export { default as Loading } from './components/Loading'
-export type { LoadingProps } from './components/Loading/Loading'
-export { default as Skeleton } from './components/Skeleton'
-export type { SkeletonProps } from './components/Skeleton/Skeleton'
-export { default as List, ListItem } from './components/List'
-export type { ListProps, ListItemProps } from './components/List/List'
-export { IconPlus, IconPreview, IconAlertCircle } from './components/Icons'
-export type { SizedIconProps, IconAlertCircleProps } from './components/Icons'
+export { default as Button } from "./components/Button";
+export type { ButtonProps } from "./components/Button/Button";
+export { default as Typography } from "./components/Typography";
+export { default as Link } from "./components/Link";
+export type { LinkProps } from "./components/Link/Link";
+export { default as Input } from "./components/Input";
+export type { InputProps } from "./components/Input/Input";
+export { default as Card } from "./components/Card";
+export type { CardProps } from "./components/Card/Card";
+export { default as Header } from "./components/Header";
+export type { HeaderLink, HeaderProps, HeaderVariant } from "./components/Header/Header";
+export { default as Footer } from "./components/Footer";
+export type { FooterProps } from "./components/Footer/Footer";
+export { default as ThemeToggle } from "./components/ThemeToggle";
+export { themeBootstrapScript } from "./theme/themeBootstrap";
+export type { Theme } from "./theme/theme";
+export { default as Callout } from "./components/Callout";
+export type { CalloutProps } from "./components/Callout/Callout";
+export { default as Grid } from "./components/Grid";
+export { default as Image } from "./components/Image";
+export type { ImageProps } from "./components/Image/Image";
+export { default as Loading } from "./components/Loading";
+export type { LoadingProps } from "./components/Loading/Loading";
+export { default as Skeleton } from "./components/Skeleton";
+export type { SkeletonProps } from "./components/Skeleton/Skeleton";
+export { default as List, ListItem } from "./components/List";
+export type { ListProps, ListItemProps } from "./components/List/List";
+export { IconPlus, IconPreview, IconAlertCircle } from "./components/Icons";
+export type { SizedIconProps, IconAlertCircleProps } from "./components/Icons";
 export {
   iconChevronUp,
   iconChevronDown,
@@ -93,4 +89,4 @@ export {
   iconMoon,
   iconArrowLeft,
   iconArrowRight,
-} from './components/Icons'
+} from "./components/Icons";

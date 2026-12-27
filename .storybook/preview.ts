@@ -1,7 +1,8 @@
-import type { Decorator, Preview } from '@storybook/react-vite'
-import { createElement } from 'react'
-import { MemoryRouter } from 'react-router-dom'
-import { applyTheme, type Theme } from '../src/theme/theme'
+import type { Decorator, Preview } from "@storybook/react-vite";
+import { createElement } from "react";
+import { MemoryRouter } from "react-router-dom";
+
+import { applyTheme, type Theme } from "../src/theme/theme";
 
 // Runs against this package's *source*, not the published dist/ bundle —
 // see README.md's "Required CSS imports" for the equivalent consumer-facing
@@ -17,14 +18,14 @@ import { applyTheme, type Theme } from '../src/theme/theme'
 // module, not via the barrel) — components whose CSS Modules reference its
 // `global(spin)`/`global(shimmerSweep)` keyframes (e.g. Button's loading
 // spinner) would otherwise silently no-op.
-import '../src/styles/animations.css'
-import '../src/styles/fonts.css'
-import '../src/styles/tokens.css'
+import "../src/styles/animations.css";
+import "../src/styles/fonts.css";
+import "../src/styles/tokens.css";
 
 const withTheme: Decorator = (Story, context) => {
-  applyTheme(context.globals.theme as Theme)
-  return Story()
-}
+  applyTheme(context.globals.theme as Theme);
+  return Story();
+};
 
 // Project-wide router context: Footer/Header/Link all render
 // react-router-dom's Link/useLocation internally, so every story needs a
@@ -36,14 +37,13 @@ const withTheme: Decorator = (Story, context) => {
 // and this decorator threads it into the single MemoryRouter instance. Most
 // stories (Footer, Link) don't care which route is current and just omit it.
 const withRouter: Decorator = (Story, context) => {
-  const initialEntries = context.parameters.router?.initialEntries as
-    string[] | undefined
+  const initialEntries = context.parameters.router?.initialEntries as string[] | undefined;
   return createElement(
     MemoryRouter,
     initialEntries ? { initialEntries } : null,
-    createElement(Story)
-  )
-}
+    createElement(Story),
+  );
+};
 
 const preview: Preview = {
   // Global default so every story gets a Docs page without each
@@ -53,23 +53,23 @@ const preview: Preview = {
   // project-wide `tags` export over per-story opt-in when it applies to
   // (almost) everything). An individual story can still opt out with
   // `tags: ['!autodocs']`.
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   globalTypes: {
     theme: {
-      description: 'Theme (matches ThemeToggle / tokens.css [data-theme])',
+      description: "Theme (matches ThemeToggle / tokens.css [data-theme])",
       toolbar: {
-        title: 'Theme',
-        icon: 'circlehollow',
+        title: "Theme",
+        icon: "circlehollow",
         items: [
-          { value: 'light', icon: 'sun', title: 'Light' },
-          { value: 'dark', icon: 'moon', title: 'Dark' },
+          { value: "light", icon: "sun", title: "Light" },
+          { value: "dark", icon: "moon", title: "Dark" },
         ],
         dynamicTitle: true,
       },
     },
   },
   initialGlobals: {
-    theme: 'light',
+    theme: "light",
   },
   decorators: [withTheme, withRouter],
   parameters: {
@@ -88,9 +88,9 @@ const preview: Preview = {
     // separate test-runner hook/config file is needed. Default is 'todo'
     // (violations only logged, never fail).
     a11y: {
-      test: 'error',
+      test: "error",
     },
   },
-}
+};
 
-export default preview
+export default preview;

@@ -49,8 +49,7 @@
   .pageHero {
     max-width: var(--max-w-reading);
     margin-inline: auto;
-    padding-block: clamp(64px, 11vw, 108px)
-      var(--page-hero-pad-end, var(--space-6));
+    padding-block: clamp(64px, 11vw, 108px) var(--page-hero-pad-end, var(--space-6));
     padding-inline: var(--space-6);
   }
 
@@ -124,7 +123,7 @@
      Blog's own countRow both need this trailing rule after a count
      label (and, on Blog, an optional active-tag name + clear button). */
   .dividerFill::after {
-    content: '';
+    content: "";
     flex: 1;
     height: var(--border-width);
     background: var(--color-border);

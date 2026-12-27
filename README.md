@@ -11,7 +11,7 @@ See `docs/prds/` for the planned scope.
 `Button`, `Callout`, `Card`, `Footer`, `Grid`, `Header`, `Image`, `Input`, `Link`, `List`, `Loading`, `Skeleton`, `ThemeToggle`, `Typography`, plus a shared icon set (`icons` — imported individually, e.g. `IconPlus`). All import from the package's single entry point:
 
 ```tsx
-import { Button, Typography } from '@akli-dev/ui'
+import { Button, Typography } from "@akli-dev/ui";
 ```
 
 Full props and live examples for each are in Storybook, not duplicated here — Storybook's autodocs are generated from the same source, so they can't drift out of sync with the actual component the way hand-written docs can.
@@ -40,17 +40,15 @@ A working setup needs two CSS imports:
 The reason the fonts/tokens order matters: `tokens.css` defines
 
 ```css
---font-sans:
-  'Geist', 'Geist Fallback', system-ui, -apple-system, 'Segoe UI', Roboto,
-  sans-serif;
+--font-sans: "Geist", "Geist Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 ```
 
 `'Geist Fallback'` is a metric-matched local-font face (`local('Arial')`, etc., re-shaped via `ascent-override`/`descent-override`/`size-adjust` to match Geist Regular's box model) that only `fonts.css` declares. It exists to hold layout steady during the `font-display: swap` transition — the browser paints with the fallback face immediately, then swaps to the real downloaded webfont without the text reflowing, because the two faces occupy the same box. If `tokens.css` is imported (or evaluated) before `fonts.css`, or `fonts.css` is skipped, the browser has no `'Geist Fallback'` face to match — the fallback slot in `--font-sans` resolves to a generic system font with different metrics instead, risking a flash of unstyled content and/or a font-swap layout shift (CLS) when the real Geist face finally loads.
 
 ```ts
 // main.tsx (or wherever the app's entry point is)
-import '@akli-dev/ui/fonts.css'
-import '@akli-dev/ui/tokens.css'
+import "@akli-dev/ui/fonts.css";
+import "@akli-dev/ui/tokens.css";
 ```
 
 ### Migrating from v1
@@ -66,13 +64,13 @@ The only breaking change in v2.0.0 is `index.css` dropping out of the required i
 Add it to the app's `vite.config.ts`:
 
 ```ts
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
-import { preloadFonts } from '@akli-dev/ui/vite-plugin'
+import { preloadFonts } from "@akli-dev/ui/vite-plugin";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react(), preloadFonts()],
-})
+});
 ```
 
 It's a no-op if `@akli-dev/ui/fonts.css` was never imported (there's nothing to preload) and only runs during `vite build`, not `vite dev`.
@@ -84,10 +82,10 @@ Every component reads color/spacing/typography values from `tokens.css`'s CSS cu
 `ThemeToggle` manages this automatically — on mount it reads `localStorage`, falls back to `prefers-color-scheme`, sets `data-theme` accordingly, and updates both on click. No setup is required beyond rendering it:
 
 ```tsx
-import { ThemeToggle } from '@akli-dev/ui'
+import { ThemeToggle } from "@akli-dev/ui";
 
 function App() {
-  return <ThemeToggle />
+  return <ThemeToggle />;
 }
 ```
 
@@ -96,36 +94,51 @@ To avoid a flash of the wrong theme on first paint, a consumer can run the theme
 The recommended setup for Vite consumers is `bootstrapTheme()` from `@akli-dev/ui/vite-plugin`, which inlines `themeBootstrapScript` as the first element of `index.html`'s `<head>` in both `vite dev` and `vite build`:
 
 ```ts
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
-import { bootstrapTheme, preloadFonts } from '@akli-dev/ui/vite-plugin'
+import { bootstrapTheme, preloadFonts } from "@akli-dev/ui/vite-plugin";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react(), bootstrapTheme(), preloadFonts()],
-})
+});
 ```
 
 A consumer that doesn't use Vite can inline the exported `themeBootstrapScript` itself, for example during server rendering:
 
 ```tsx
-import { themeBootstrapScript } from '@akli-dev/ui'
+import { themeBootstrapScript } from "@akli-dev/ui";
 
-const head = `<script>${themeBootstrapScript}</script>`
+const head = `<script>${themeBootstrapScript}</script>`;
 ```
 
 ### Usage
 
 ```tsx
 // main.tsx
-import '@akli-dev/ui/fonts.css'
-import '@akli-dev/ui/tokens.css'
-
-import { Button } from '@akli-dev/ui'
+import "@akli-dev/ui/fonts.css";
+import "@akli-dev/ui/tokens.css";
+import { Button } from "@akli-dev/ui";
 
 function App() {
-  return <Button onClick={() => console.log('clicked')}>Click me</Button>
+  return <Button onClick={() => console.log("clicked")}>Click me</Button>;
 }
 ```
+
+## Development
+
+Linting uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) (`oxlint.config.ts`) and formatting uses [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) (`.oxfmtrc.json`). CI runs `lint`, `check:format` and `typecheck` on every pull request, and each must pass with zero errors and zero warnings.
+
+| Script         | Runs                              |
+| -------------- | --------------------------------- |
+| `lint`         | Oxlint, failing on warnings       |
+| `lint:fix`     | Oxlint with fixes                 |
+| `format`       | Oxfmt, writing changes            |
+| `check:format` | Oxfmt in check mode               |
+| `typecheck`    | `tsc --noEmit`                    |
+| `test`         | Vitest                            |
+| `storybook`    | Storybook dev server on port 6006 |
+
+The repo recommends the Oxc VS Code extension, which formats on save and applies lint fixes on save.
 
 ## Releasing
 

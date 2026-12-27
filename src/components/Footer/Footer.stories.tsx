@@ -1,31 +1,31 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import Footer from './Footer'
+import Footer from "./Footer";
 
 // Footer renders Link (react-router-dom's Link internally for non-external
 // hrefs), so it needs a router context to render at all — provided by the
 // project-wide MemoryRouter decorator in .storybook/preview.ts.
 const meta = {
-  title: 'Components/Footer',
+  title: "Components/Footer",
   component: Footer,
   parameters: {
-    layout: 'fullscreen',
+    layout: "fullscreen",
   },
-} satisfies Meta<typeof Footer>
+} satisfies Meta<typeof Footer>;
 
-export default meta
+export default meta;
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<typeof meta>;
 
 export const Public: Story = {
   args: {
-    variant: 'public',
+    variant: "public",
   },
-}
+};
 
 export const Admin: Story = {
   args: {
-    variant: 'admin',
-    email: 'akliaissat@outlook.com',
+    variant: "admin",
+    email: "akliaissat@outlook.com",
   },
-}
+};

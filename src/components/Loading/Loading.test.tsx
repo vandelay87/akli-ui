@@ -1,29 +1,28 @@
-import { render, screen } from '@testing-library/react'
-import { describe, it, expect } from 'vitest'
-import { expectNoA11yViolations } from '../../../tests/setup'
-import Loading from './Loading'
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
 
-describe('Loading', () => {
-  it('renders the spinner with correct role and aria attributes', () => {
-    render(<Loading />)
+import { expectNoA11yViolations } from "../../../tests/setup";
+import Loading from "./Loading";
 
-    const spinner = screen.getByRole('status', { name: /loading/i })
+describe("Loading", () => {
+  it("renders the spinner with correct role and aria attributes", () => {
+    render(<Loading />);
 
-    expect(spinner).toBeInTheDocument()
-    expect(spinner.tagName).toBe('SPAN')
-  })
+    const spinner = screen.getByRole("status", { name: /loading/i });
 
-  it('accepts a custom label', () => {
-    render(<Loading label="Loading recipes…" />)
+    expect(spinner).toBeInTheDocument();
+    expect(spinner.tagName).toBe("SPAN");
+  });
 
-    expect(
-      screen.getByRole('status', { name: /loading recipes/i })
-    ).toBeInTheDocument()
-  })
+  it("accepts a custom label", () => {
+    render(<Loading label="Loading recipes…" />);
 
-  it('renders the spinner with no detectable axe violations', async () => {
-    const { container } = render(<Loading />)
+    expect(screen.getByRole("status", { name: /loading recipes/i })).toBeInTheDocument();
+  });
 
-    await expectNoA11yViolations(container)
-  })
-})
+  it("renders the spinner with no detectable axe violations", async () => {
+    const { container } = render(<Loading />);
+
+    await expectNoA11yViolations(container);
+  });
+});

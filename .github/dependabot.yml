@@ -1,18 +1,22 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: '/'
+    directory: "/"
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
     groups:
+      oxc:
+        patterns:
+          - oxlint
+          - oxfmt
       npm-minor-and-patch:
         update-types:
           - minor
           - patch
 
   - package-ecosystem: github-actions
-    directory: '/'
+    directory: "/"
     schedule:
       interval: weekly
     groups:

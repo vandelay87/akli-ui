@@ -1,10 +1,12 @@
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { build, createServer, type Plugin, type Rolldown } from 'vite'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { themeBootstrapScript } from './theme/themeBootstrap'
-import { bootstrapTheme, preloadFonts } from './vite-plugin'
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+import { build, createServer, type Plugin, type Rolldown } from "vite";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { themeBootstrapScript } from "./theme/themeBootstrap";
+import { bootstrapTheme, preloadFonts } from "./vite-plugin";
 
 const indexHtml = `<!doctype html>
 <html>
@@ -14,113 +16,102 @@ const indexHtml = `<!doctype html>
     <title>Consumer</title>
   </head>
   <body></body>
-</html>`
+</html>`;
 
-const buildIndexHtml = async (
-  root: string,
-  plugins: Plugin[]
-): Promise<string> => {
+const buildIndexHtml = async (root: string, plugins: Plugin[]): Promise<string> => {
   const output = (await build({
     root,
     configFile: false,
-    logLevel: 'silent',
+    logLevel: "silent",
     plugins,
     build: { write: false, assetsInlineLimit: 0 },
-  })) as Rolldown.RolldownOutput
+  })) as Rolldown.RolldownOutput;
 
   const html = output.output.find(
-    (file): file is Rolldown.OutputAsset => file.fileName === 'index.html'
-  )
+    (file): file is Rolldown.OutputAsset => file.fileName === "index.html",
+  );
 
-  return String(html?.source)
-}
+  return String(html?.source);
+};
 
 const expectThemeBootstrapFirstInHead = (html: string): void => {
-  const document = new DOMParser().parseFromString(html, 'text/html')
-  const scripts = [...document.head.querySelectorAll('script')].filter(
-    (script) => !script.src
-  )
+  const document = new DOMParser().parseFromString(html, "text/html");
+  const scripts = [...document.head.querySelectorAll("script")].filter((script) => !script.src);
 
-  expect(scripts).toHaveLength(1)
-  expect(document.head.firstElementChild).toBe(scripts[0])
-  expect(scripts[0].textContent).toBe(themeBootstrapScript)
-}
+  expect(scripts).toHaveLength(1);
+  expect(document.head.firstElementChild).toBe(scripts[0]);
+  expect(scripts[0].textContent).toBe(themeBootstrapScript);
+};
 
-describe('bootstrapTheme()', () => {
-  let root: string
+describe("bootstrapTheme()", () => {
+  let root: string;
 
   beforeAll(async () => {
-    root = await mkdtemp(join(tmpdir(), 'akli-ui-bootstrap-theme-'))
-    await writeFile(join(root, 'index.html'), indexHtml)
+    root = await mkdtemp(join(tmpdir(), "akli-ui-bootstrap-theme-"));
+    await writeFile(join(root, "index.html"), indexHtml);
     await writeFile(
-      join(root, 'fonts.css'),
-      "@font-face { font-family: 'Geist'; src: url('./geist-sans-latin-variable.woff2') format('woff2'); }"
-    )
-    await writeFile(join(root, 'geist-sans-latin-variable.woff2'), 'font')
-  })
+      join(root, "fonts.css"),
+      "@font-face { font-family: 'Geist'; src: url('./geist-sans-latin-variable.woff2') format('woff2'); }",
+    );
+    await writeFile(join(root, "geist-sans-latin-variable.woff2"), "font");
+  });
 
   afterAll(async () => {
-    await rm(root, { recursive: true, force: true })
-  })
+    await rm(root, { recursive: true, force: true });
+  });
 
-  it('injects the theme bootstrap first in <head> during vite build', async () => {
-    expectThemeBootstrapFirstInHead(
-      await buildIndexHtml(root, [bootstrapTheme()])
-    )
-  })
+  it("injects the theme bootstrap first in <head> during vite build", async () => {
+    expectThemeBootstrapFirstInHead(await buildIndexHtml(root, [bootstrapTheme()]));
+  });
 
-  it('stays first in <head> when preloadFonts() is listed after it', async () => {
-    const html = await buildIndexHtml(root, [bootstrapTheme(), preloadFonts()])
+  it("stays first in <head> when preloadFonts() is listed after it", async () => {
+    const html = await buildIndexHtml(root, [bootstrapTheme(), preloadFonts()]);
 
-    expect(html).toContain('rel="preload"')
-    expectThemeBootstrapFirstInHead(html)
-  })
+    expect(html).toContain('rel="preload"');
+    expectThemeBootstrapFirstInHead(html);
+  });
 
-  it('injects the theme bootstrap first in <head> during vite dev', async () => {
+  it("injects the theme bootstrap first in <head> during vite dev", async () => {
     const server = await createServer({
       root,
       configFile: false,
-      logLevel: 'silent',
+      logLevel: "silent",
       server: { middlewareMode: true },
       plugins: [bootstrapTheme()],
-    })
+    });
 
     try {
-      expectThemeBootstrapFirstInHead(
-        await server.transformIndexHtml('/', indexHtml)
-      )
+      expectThemeBootstrapFirstInHead(await server.transformIndexHtml("/", indexHtml));
     } finally {
-      await server.close()
+      await server.close();
     }
-  })
-})
+  });
+});
 
-describe('vite-plugin entry', () => {
-  it('imports nothing from the component barrel or any component', async () => {
+describe("vite-plugin entry", () => {
+  it("imports nothing from the component barrel or any component", async () => {
     const [output] = (await build({
-      configFile: 'vite.config.ts',
-      logLevel: 'silent',
+      configFile: "vite.config.ts",
+      logLevel: "silent",
       build: { write: false },
-    })) as Rolldown.RolldownOutput[]
+    })) as Rolldown.RolldownOutput[];
 
     const chunks = new Map(
       output.output
-        .filter((file): file is Rolldown.OutputChunk => file.type === 'chunk')
-        .map((chunk) => [chunk.fileName, chunk])
-    )
-    const reachable = new Set<string>()
+        .filter((file): file is Rolldown.OutputChunk => file.type === "chunk")
+        .map((chunk) => [chunk.fileName, chunk]),
+    );
+    const reachable = new Set<string>();
     const visit = (fileName: string): void => {
-      if (reachable.has(fileName)) return
-      reachable.add(fileName)
-      chunks.get(fileName)?.imports.forEach(visit)
-    }
-    visit('vite-plugin.js')
+      if (reachable.has(fileName)) return;
+      reachable.add(fileName);
+      chunks.get(fileName)?.imports.forEach(visit);
+    };
+    visit("vite-plugin.js");
 
-    expect(chunks.has('vite-plugin.js')).toBe(true)
+    expect(chunks.has("vite-plugin.js")).toBe(true);
     expect(
-      [...reachable].filter(
-        (name) => name === 'index.js' || name.startsWith('components/')
-      )
-    ).toEqual([])
-  })
-})
+      [...reachable].filter((name) => name === "index.js" || name.startsWith("components/")),
+    ).toEqual([]);
+  });
+});

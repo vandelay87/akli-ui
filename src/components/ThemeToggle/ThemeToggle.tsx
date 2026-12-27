@@ -1,14 +1,11 @@
-import { useLayoutEffect, useState } from 'react'
-import interactions from '../../styles/interactions.module.css'
-import {
-  applyTheme,
-  getInitialTheme,
-  saveTheme,
-  type Theme,
-} from '../../theme/theme'
-import { cx } from '../../utils/cx'
-import { iconMoon, iconSun } from '../Icons'
-import styles from './ThemeToggle.module.css'
+import { useLayoutEffect, useState } from "react";
+
+import { applyTheme, getInitialTheme, saveTheme, type Theme } from "../../theme/theme";
+import { cx } from "../../utils/cx";
+import { iconMoon, iconSun } from "../Icons";
+
+import interactions from "../../styles/interactions.module.css";
+import styles from "./ThemeToggle.module.css";
 
 /**
  * Self-contained by default: on mount it applies the saved theme, falling
@@ -18,35 +15,35 @@ import styles from './ThemeToggle.module.css'
  * so server and client markup agree on the first render.
  */
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState<Theme>('light')
+  const [theme, setTheme] = useState<Theme>("light");
 
   useLayoutEffect(() => {
-    const initialTheme = getInitialTheme()
-    applyTheme(initialTheme)
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTheme(initialTheme)
-  }, [])
+    const initialTheme = getInitialTheme();
+    applyTheme(initialTheme);
+    // oxlint-disable-next-line react/set-state-in-effect
+    setTheme(initialTheme);
+  }, []);
 
-  const isDark = theme === 'dark'
+  const isDark = theme === "dark";
 
   const handleClick = () => {
-    const nextTheme: Theme = isDark ? 'light' : 'dark'
-    saveTheme(nextTheme)
-    setTheme(nextTheme)
-  }
+    const nextTheme: Theme = isDark ? "light" : "dark";
+    saveTheme(nextTheme);
+    setTheme(nextTheme);
+  };
 
   return (
     <button
       type="button"
       className={cx(styles.toggle, interactions.focusRing)}
       onClick={handleClick}
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
       <span className={styles.glyph} aria-hidden="true">
         {isDark ? iconSun : iconMoon}
       </span>
     </button>
-  )
-}
+  );
+};
 
-export default ThemeToggle
+export default ThemeToggle;

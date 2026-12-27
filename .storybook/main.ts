@@ -1,5 +1,5 @@
-import type { StorybookConfig } from '@storybook/react-vite'
-import remarkGfm from 'remark-gfm'
+import type { StorybookConfig } from "@storybook/react-vite";
+import remarkGfm from "remark-gfm";
 
 // Story files live co-located with their component, matching this repo's
 // existing Component.tsx / Component.test.tsx / Component.module.css
@@ -15,7 +15,7 @@ import remarkGfm from 'remark-gfm'
 // .mdx files). The first glob below only matches *.stories.@(ts|tsx),
 // so it wouldn't pick this file up on its own — hence the second entry.
 const config: StorybookConfig = {
-  stories: ['../src/components/**/*.stories.@(ts|tsx)', '../.storybook/*.mdx'],
+  stories: ["../src/components/**/*.stories.@(ts|tsx)", "../.storybook/*.mdx"],
   addons: [
     // Controls, actions, viewport, backgrounds, and the interactions
     // debugger all now ship in Storybook 10's `storybook` core package
@@ -28,23 +28,23 @@ const config: StorybookConfig = {
     // reference) compiles to one paragraph of literal `|` text. See
     // issue #90; `check:mdx-docs` fails if that ever happens again.
     {
-      name: '@storybook/addon-docs',
+      name: "@storybook/addon-docs",
       options: {
         mdxPluginOptions: {
           mdxCompileOptions: { remarkPlugins: [remarkGfm] },
         },
       },
     },
-    '@storybook/addon-a11y',
+    "@storybook/addon-a11y",
   ],
   framework: {
-    name: '@storybook/react-vite',
+    name: "@storybook/react-vite",
     options: {},
   },
   // Storybook's own favicon/manifest, served from the site root in
   // storybook-static/ — kept out of the root public/ dir so these never
   // ship inside the published @akli-dev/ui npm package.
-  staticDirs: ['./public'],
+  staticDirs: ["./public"],
   // No manual alias config here (@components/@hooks) and no `viteFinal`
   // importing vite.config.ts: @storybook/builder-vite already auto-loads
   // and merges this package's own root vite.config.ts (via Vite's
@@ -66,13 +66,13 @@ const config: StorybookConfig = {
   // node_modules/unplugin-dts/dist/shared/unplugin-dts.*.mjs) — a looser
   // match would also silently swallow any unrelated future plugin whose
   // name happens to contain "dts".
-  viteFinal: async (config) => {
-    config.plugins = config.plugins?.filter((plugin) => {
-      if (!plugin || !('name' in plugin)) return true
-      return plugin.name !== 'unplugin-dts'
-    })
-    return config
+  viteFinal: async (viteConfig) => {
+    viteConfig.plugins = viteConfig.plugins?.filter((plugin) => {
+      if (!plugin || !("name" in plugin)) return true;
+      return plugin.name !== "unplugin-dts";
+    });
+    return viteConfig;
   },
-}
+};
 
-export default config
+export default config;

@@ -1,9 +1,10 @@
-import react from '@vitejs/plugin-react'
-import dts from 'unplugin-dts/vite'
-import { libInjectCss } from 'vite-plugin-lib-inject-css'
-import { defineConfig } from 'vitest/config'
-import pkg from './package.json' with { type: 'json' }
-import { stripModuleCssInfix } from './scripts/dist-css-naming.ts'
+import react from "@vitejs/plugin-react";
+import dts from "unplugin-dts/vite";
+import { libInjectCss } from "vite-plugin-lib-inject-css";
+import { defineConfig } from "vitest/config";
+
+import pkg from "./package.json" with { type: "json" };
+import { stripModuleCssInfix } from "./scripts/dist-css-naming.ts";
 
 export default defineConfig({
   // Vite's default `base: '/'` root-anchors any non-inlined asset URL
@@ -15,7 +16,7 @@ export default defineConfig({
   // (see build.rollupOptions.output.assetFileNames below for the sibling
   // fix — restoring the content hash — and the longer note above
   // build.lib for why both were needed).
-  base: './',
+  base: "./",
   plugins: [
     react(),
     // Reads each chunk's `viteMetadata.importedCss` (a Vite-internal
@@ -35,7 +36,7 @@ export default defineConfig({
     // that every injected specifier resolves to a file the build emits.
     libInjectCss(),
     dts({
-      tsconfigPath: './tsconfig.json',
+      tsconfigPath: "./tsconfig.json",
       // Default entryRoot is the longest common ancestor of every file the
       // dts pass touches — since tsconfig.json's own `include` also lists
       // the root-level vite.config.ts, that common ancestor becomes the
@@ -44,25 +45,25 @@ export default defineConfig({
       // to src/ (and scoping include/exclude below to just the library's
       // own source) makes declaration output mirror the built JS structure
       // (dist/index.d.ts, dist/components/...) instead.
-      entryRoot: 'src',
-      include: ['src/**/*.ts', 'src/**/*.tsx'],
+      entryRoot: "src",
+      include: ["src/**/*.ts", "src/**/*.tsx"],
       // `.stories.tsx` (Storybook, co-located per-component like `.test.tsx`)
       // matches the include glob above same as `.test.tsx` does — excluded
       // for the same reason: neither is part of the package's public API,
       // and without this a stray `dist/components/<Name>/<Name>.stories.d.ts`
       // ships in every published version for every component with a story.
       exclude: [
-        'src/**/*.test.ts',
-        'src/**/*.test.tsx',
-        'src/**/*.stories.ts',
-        'src/**/*.stories.tsx',
+        "src/**/*.test.ts",
+        "src/**/*.test.tsx",
+        "src/**/*.stories.ts",
+        "src/**/*.stories.tsx",
       ],
     }),
   ],
   resolve: {
     alias: {
-      '@components': '/src/components',
-      '@hooks': '/src/hooks',
+      "@components": "/src/components",
+      "@hooks": "/src/hooks",
     },
   },
   build: (() => {
@@ -78,15 +79,15 @@ export default defineConfig({
       // required import for consumers, since each component's compiled JS
       // now carries its own CSS import, but a v1 consumer that still has
       // the line gets a small real file instead of a 404.
-      index: 'src/index.ts',
-      tokens: 'src/styles/tokens.css',
-      fonts: 'src/styles/fonts.css',
+      index: "src/index.ts",
+      tokens: "src/styles/tokens.css",
+      fonts: "src/styles/fonts.css",
       // Node-side entry: consumed from a *consuming app's* own
       // vite.config.ts (via `@akli-dev/ui/vite-plugin`), never imported
       // from src/index.ts or any component, so it shares this build's
       // config (target/format) without pulling in any React/DOM code.
-      'vite-plugin': 'src/vite-plugin.ts',
-    }
+      "vite-plugin": "src/vite-plugin.ts",
+    };
     // Names of entries whose own declared source is a `.css` file (today:
     // tokens, fonts) — these already get an unhashed dist-root name via the
     // entry-name branch below and need no redirect. Derived from `entry`'s
@@ -95,9 +96,9 @@ export default defineConfig({
     // drifts out of sync with no build error, just a wrong dist/ path.
     const standaloneCssEntryNames = new Set(
       Object.entries(entry)
-        .filter(([, source]) => source.endsWith('.css'))
-        .map(([key]) => `${key}.css`)
-    )
+        .filter(([, source]) => source.endsWith(".css"))
+        .map(([key]) => `${key}.css`),
+    );
 
     return {
       // Vite 8's documented default (`'baseline-widely-available'`) targets
@@ -109,7 +110,7 @@ export default defineConfig({
       // again in the consumer's build — only adds dead transforms. `esnext`
       // is Vite's documented escape hatch for exactly this "library, not an
       // app" case: minimal transpilation, native ESM/dynamic-import assumed.
-      target: 'esnext',
+      target: "esnext",
       // Library mode defaults cssCodeSplit to false (every entry's CSS
       // combines into one file), which Vite's Rolldown-based build now
       // actively rejects when a CSS file is also present in the entry map
@@ -191,7 +192,7 @@ export default defineConfig({
         // package's headline behaviour, so it's wired into `plugins`
         // above (see the preserveModules note in rollupOptions.output).
         entry,
-        formats: ['es'],
+        formats: ["es"],
         // No `fileName`: rollupOptions.output.entryFileNames below takes
         // precedence over the entryFileNames Vite derives from it (Vite
         // spreads the user's `output` last), and under preserveModules
@@ -217,9 +218,7 @@ export default defineConfig({
         // future peer dependency (added, removed, or renamed) silently
         // drifts out of sync and reintroduces this exact bug with no
         // build error to catch it.
-        external: Object.keys(pkg.peerDependencies).map(
-          (name) => new RegExp(`^${name}($|/)`)
-        ),
+        external: Object.keys(pkg.peerDependencies).map((name) => new RegExp(`^${name}($|/)`)),
         output: {
           // Emit one output module per source module instead of
           // collapsing `index`'s whole import graph into a single
@@ -233,7 +232,7 @@ export default defineConfig({
           // matching what unplugin-dts's `entryRoot: 'src'` already does
           // for `.d.ts` output.
           preserveModules: true,
-          preserveModulesRoot: 'src',
+          preserveModulesRoot: "src",
           // Set here rather than via `build.lib.fileName` (see the note
           // there): under preserveModules this pattern names *every*
           // emitted module, not just the four declared entries, and
@@ -246,7 +245,7 @@ export default defineConfig({
           // `Button.module.js`. Stripping the trailing `.css` holds dist/'s
           // file layout stable across that bump — check-css-tree-shaking.ts
           // relies on the `<Name>.module.js` path.
-          entryFileNames: ({ name }) => `${name.replace(/\.css$/, '')}.js`,
+          entryFileNames: ({ name }) => `${name.replace(/\.css$/, "")}.js`,
           // Must be a function, not a flat string: a flat
           // `'assets/[name]-[hash][extname]'` pattern applies to *every*
           // Rollup-emitted asset, and the only one in this build that
@@ -268,18 +267,18 @@ export default defineConfig({
           // through the import statement libInjectCss injects, which is
           // generated from whatever filename this hook returns.
           assetFileNames: (assetInfo) => {
-            const name = (assetInfo.names ?? [assetInfo.name]).find(Boolean)
-            if (!name?.endsWith('.css')) return 'assets/[name]-[hash][extname]'
-            if (standaloneCssEntryNames.has(name)) return '[name][extname]'
-            if (!name.endsWith('.module.css')) return 'index.css'
+            const name = (assetInfo.names ?? [assetInfo.name]).find(Boolean);
+            if (!name?.endsWith(".css")) return "assets/[name]-[hash][extname]";
+            if (standaloneCssEntryNames.has(name)) return "[name][extname]";
+            if (!name.endsWith(".module.css")) return "index.css";
             // See stripModuleCssInfix's own comment (scripts/dist-css-naming.ts)
             // for why the `.module` infix has to go, not just what this does —
             // shared with check-css-tree-shaking.ts so the rule lives in one place.
-            return stripModuleCssInfix(name)
+            return stripModuleCssInfix(name);
           },
         },
       },
-    }
+    };
   })(),
   test: {
     // Required, not just a convenience for test files that skip importing
@@ -290,7 +289,7 @@ export default defineConfig({
     // file even runs, regardless of what that file itself imports.
     // Confirmed empirically; matches personal-website's own vite.config.ts.
     globals: true,
-    environment: 'jsdom',
-    setupFiles: ['./tests/setup.ts'],
+    environment: "jsdom",
+    setupFiles: ["./tests/setup.ts"],
   },
-})
+});

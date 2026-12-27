@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import Header from './Header'
+import Header from "./Header";
 
 const PUBLIC_LINKS = [
-  { label: 'Recipes', to: '/recipes' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-]
+  { label: "Recipes", to: "/recipes" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+];
 
 const ADMIN_LINKS = [
-  { label: 'Recipes', to: '/admin/recipes' },
-  { label: 'Users', to: '/admin/users' },
-]
+  { label: "Recipes", to: "/admin/recipes" },
+  { label: "Users", to: "/admin/users" },
+];
 
 // Header renders react-router-dom's Link/useLocation internally, so every
 // story needs a router context to render at all — provided by the
@@ -22,41 +22,41 @@ const ADMIN_LINKS = [
 // .storybook/preview.ts's withRouter decorator), not a second local
 // MemoryRouter (react-router-dom throws on nested <Router>s).
 const meta = {
-  title: 'Components/Header',
+  title: "Components/Header",
   component: Header,
   parameters: {
-    layout: 'fullscreen',
+    layout: "fullscreen",
     router: {
-      initialEntries: ['/recipes'],
+      initialEntries: ["/recipes"],
     },
   },
-} satisfies Meta<typeof Header>
+} satisfies Meta<typeof Header>;
 
-export default meta
+export default meta;
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<typeof meta>;
 
 export const Public: Story = {
   args: {
-    variant: 'public',
-    brand: 'akli.dev',
+    variant: "public",
+    brand: "akli.dev",
     links: PUBLIC_LINKS,
   },
-}
+};
 
 export const Admin: Story = {
   args: {
-    variant: 'admin',
-    brand: 'akli.dev',
+    variant: "admin",
+    brand: "akli.dev",
     links: ADMIN_LINKS,
-    email: 'akliaissat@outlook.com',
+    email: "akliaissat@outlook.com",
     onLogout: () => {},
   },
-}
+};
 
 export const LoggedOut: Story = {
   args: {
-    variant: 'logged-out',
-    brand: 'akli.dev',
+    variant: "logged-out",
+    brand: "akli.dev",
   },
-}
+};

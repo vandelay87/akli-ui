@@ -26,7 +26,7 @@ jobs:
 
       - uses: ./.github/actions/setup
         with:
-          registry-url: 'https://registry.npmjs.org'
+          registry-url: "https://registry.npmjs.org"
 
       # See .github/scripts/release-publish.sh for why this doesn't just use
       # changesets/action's default `changeset publish` command. Invoked as

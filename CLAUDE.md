@@ -27,6 +27,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 - CSS Modules
 - Storybook 10 (`@storybook/react-vite`, `addon-a11y`, `addon-docs`/autodocs, `@storybook/test-runner`)
 - Vitest + Testing Library + `vitest-axe`
+- Oxlint (`oxlint.config.ts`) + Oxfmt (`.oxfmtrc.json`, defaults plus `sortImports`). Scripts: `lint` (fails on warnings), `lint:fix`, `format`, `check:format`, `typecheck`. CI gates on `lint`, `check:format` and `typecheck` at zero errors and zero warnings.
 - Changesets (versioning + npm Trusted Publishing/OIDC — no npm token stored in this repo)
 - Package manager: pnpm (do not use npm or yarn)
 
@@ -43,7 +44,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
   - `icons.tsx` — components typed `FC<SizedIconProps>`, sized via an explicit `size` prop.
   - When adding a new icon with a single, known consumer, match whichever convention that file/component already uses. Don't introduce a third pattern.
 - Shared CSS composables live in `src/styles/interactions.module.css` (`composes: x from '../../styles/interactions.module.css'`), plus `formField.module.css`, `stateBox.module.css`, `text.module.css`. Some of these have no consumer within this package's own `src/` yet — see the pitfall below before assuming that means "delete it."
-- Accessibility bar: `vitest-axe` (jsdom, per-component, can't evaluate `color-contrast`) + `eslint-plugin-jsx-a11y` at lint time + Storybook's `addon-a11y` (real-browser axe-core, gated in CI against both light and dark themes) + `src/styles/tokens.contrast.test.ts` (a dedicated script re-deriving contrast ratios for the documented AA-override token pairs, since neither `vitest-axe` nor jsdom can catch a contrast regression). All four layers exist because each covers a gap the others can't — don't treat any one as sufficient on its own.
+- Accessibility bar: `vitest-axe` (jsdom, per-component, can't evaluate `color-contrast`) + Oxlint's `jsx-a11y` rules at lint time + Storybook's `addon-a11y` (real-browser axe-core, gated in CI against both light and dark themes) + `src/styles/tokens.contrast.test.ts` (a dedicated script re-deriving contrast ratios for the documented AA-override token pairs, since neither `vitest-axe` nor jsdom can catch a contrast regression). All four layers exist because each covers a gap the others can't — don't treat any one as sufficient on its own.
 - Every exported component needs `vitest-axe` coverage on its meaningful rendered states, matching the pattern already used across the existing components: `import { axe } from 'vitest-axe'`, `expect(await axe(container)).toHaveNoViolations()`.
 
 ## Greppable gates

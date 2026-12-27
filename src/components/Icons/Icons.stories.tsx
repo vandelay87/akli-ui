@@ -1,29 +1,22 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  isValidElement,
-  type FC,
-  type ReactElement,
-  type ReactNode,
-  type SVGProps,
-} from 'react'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { isValidElement, type FC, type ReactElement, type ReactNode, type SVGProps } from "react";
 
-import Typography from '../Typography/Typography'
-import styles from './Icons.stories.module.css'
-import * as icons from '.'
-import type { SizedIconProps } from '.'
+import * as icons from ".";
+import type { SizedIconProps } from ".";
+import Typography from "../Typography/Typography";
+
+import styles from "./Icons.stories.module.css";
 
 // Enumerated from the barrel so a new icon shows up here without touching
 // this file. Glyphs are exported as ready-made elements, Sized icons as
 // components.
-const entries = Object.entries(icons)
-const glyphs = entries.filter(
-  (entry): entry is [string, ReactElement<SVGProps<SVGSVGElement>>] =>
-    isValidElement(entry[1])
-)
+const entries = Object.entries(icons);
+const glyphs = entries.filter((entry): entry is [string, ReactElement<SVGProps<SVGSVGElement>>] =>
+  isValidElement(entry[1]),
+);
 const sizedIcons = entries.filter(
-  (entry): entry is [string, FC<SizedIconProps>] =>
-    typeof entry[1] === 'function'
-)
+  (entry): entry is [string, FC<SizedIconProps>] => typeof entry[1] === "function",
+);
 
 const Tile: FC<{ name: string; sizing: string; children: ReactNode }> = ({
   name,
@@ -35,7 +28,7 @@ const Tile: FC<{ name: string; sizing: string; children: ReactNode }> = ({
     <code className={styles.name}>{name}</code>
     <Typography variant="caption">{sizing}</Typography>
   </li>
-)
+);
 
 const IconGallery: FC = () => (
   <div className={styles.gallery}>
@@ -48,9 +41,7 @@ const IconGallery: FC = () => (
           <Tile
             key={name}
             name={name}
-            sizing={
-              glyph.props.width ? `${glyph.props.width}px` : 'consumer-sized'
-            }
+            sizing={glyph.props.width ? `${glyph.props.width}px` : "consumer-sized"}
           >
             {glyph}
           </Tile>
@@ -70,18 +61,18 @@ const IconGallery: FC = () => (
       </ul>
     </section>
   </div>
-)
+);
 
 const meta = {
-  title: 'Components/Icons',
+  title: "Components/Icons",
   component: IconGallery,
   parameters: {
-    layout: 'padded',
+    layout: "padded",
   },
-} satisfies Meta<typeof IconGallery>
+} satisfies Meta<typeof IconGallery>;
 
-export default meta
+export default meta;
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<typeof meta>;
 
-export const Gallery: Story = {}
+export const Gallery: Story = {};

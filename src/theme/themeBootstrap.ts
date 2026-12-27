@@ -1,4 +1,4 @@
-import { STORAGE_KEY, SYSTEM_DARK_QUERY, THEME_ATTRIBUTE } from './theme'
+import { STORAGE_KEY, SYSTEM_DARK_QUERY, THEME_ATTRIBUTE } from "./theme";
 
 /**
  * An inline script for an SSR consumer's `<head>`, so the theme is applied
@@ -16,4 +16,4 @@ export const themeBootstrapScript = `(function () {
       : window.matchMedia('${SYSTEM_DARK_QUERY}').matches ? 'dark' : 'light'
   } catch (error) {}
   root.setAttribute('${THEME_ATTRIBUTE}', theme)
-})()`
+})()`;

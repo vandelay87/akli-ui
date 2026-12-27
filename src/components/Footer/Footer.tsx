@@ -1,41 +1,34 @@
-import Link from '@components/Link'
-import { useId, type FC } from 'react'
-import { cx } from '../../utils/cx'
-import styles from './Footer.module.css'
-import { SOCIAL_LINKS } from './socialLinks'
+import Link from "@components/Link";
+import { useId, type FC } from "react";
+
+import { cx } from "../../utils/cx";
+import { SOCIAL_LINKS } from "./socialLinks";
+
+import styles from "./Footer.module.css";
 
 export interface FooterProps {
   /** @default 'public' */
-  variant?: 'public' | 'admin'
+  variant?: "public" | "admin";
   /** Admin: shown as "Signed in as {email}". */
-  email?: string
-  className?: string
+  email?: string;
+  className?: string;
 }
 
-const Footer: FC<FooterProps> = ({
-  variant = 'public',
-  email,
-  className: extraClassName,
-}) => {
-  const className = cx(styles.footer, extraClassName)
-  const elsewhereLabelId = useId()
+const Footer: FC<FooterProps> = ({ variant = "public", email, className: extraClassName }) => {
+  const className = cx(styles.footer, extraClassName);
+  const elsewhereLabelId = useId();
 
   return (
     <footer className={className}>
       <div className={styles.inner}>
-        {variant === 'admin' ? (
+        {variant === "admin" ? (
           <>
             <span className={styles.adminLabel}>akli.dev admin</span>
-            {email && (
-              <span className={styles.signedIn}>Signed in as {email}</span>
-            )}
+            {email && <span className={styles.signedIn}>Signed in as {email}</span>}
           </>
         ) : (
           <>
-            <nav
-              aria-labelledby={elsewhereLabelId}
-              className={styles.elsewhere}
-            >
+            <nav aria-labelledby={elsewhereLabelId} className={styles.elsewhere}>
               <span id={elsewhereLabelId} className={styles.elsewhereLabel}>
                 Find me elsewhere
               </span>
@@ -52,7 +45,7 @@ const Footer: FC<FooterProps> = ({
         )}
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
