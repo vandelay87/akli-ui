@@ -1,4 +1,4 @@
-import { CSSProperties, FC, ReactNode } from 'react'
+import type { CSSProperties, FC, ReactNode } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import interactions from '../../styles/interactions.module.css'
 import { cx } from '../../utils/cx'

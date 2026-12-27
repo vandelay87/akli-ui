@@ -13,14 +13,14 @@ export interface ListItemProps extends HTMLAttributes<HTMLLIElement> {
 // List paired with role="listitem" on each ListItem restores it.
 // `role` is spread last so it can never be silently overridden by a caller.
 export const ListItem: FC<ListItemProps> = ({ children, ...rest }) => (
-  // eslint-disable-next-line jsx-a11y/no-redundant-roles -- not redundant, see comment above
+  // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- not redundant, see comment above
   <li {...rest} role="listitem">
     {children}
   </li>
 )
 
 const List: FC<ListProps> = ({ children, ...rest }) => (
-  // eslint-disable-next-line jsx-a11y/no-redundant-roles -- not redundant, see comment above
+  // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- not redundant, see comment above
   <ul {...rest} role="list">
     {children}
   </ul>

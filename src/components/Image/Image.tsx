@@ -1,12 +1,6 @@
 import { usePreloadImage } from '@hooks/usePreloadImage'
-import {
-  useState,
-  useEffect,
-  useRef,
-  FC,
-  ImgHTMLAttributes,
-  ReactEventHandler,
-} from 'react'
+import type { FC, ImgHTMLAttributes, ReactEventHandler } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { cx } from '../../utils/cx'
 import { iconWarning } from '../Icons'
 import Skeleton from '../Skeleton'

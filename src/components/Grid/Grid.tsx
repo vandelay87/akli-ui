@@ -1,5 +1,5 @@
 import List, { ListItem } from '@components/List'
-import { CSSProperties, FC, ReactNode } from 'react'
+import type { CSSProperties, FC, ReactNode } from 'react'
 import { cx } from '../../utils/cx'
 import styles from './Grid.module.css'
 
@@ -42,6 +42,7 @@ const Grid: FC<GridProps> = ({
     <List className={gridClassName} style={gridStyle}>
       {Array.isArray(children) ? (
         children.map((child, index) => (
+          // oxlint-disable-next-line react/no-array-index-key
           <ListItem key={index} className={styles.item}>
             {child}
           </ListItem>

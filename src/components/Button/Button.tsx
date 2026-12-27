@@ -1,4 +1,4 @@
-import { ReactElement, ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import interactions from '../../styles/interactions.module.css'
 import { cx } from '../../utils/cx'
 import styles from './Button.module.css'

@@ -34,6 +34,8 @@ const isLinkActive = (pathname: string, to: string) =>
     ? pathname === '/'
     : pathname === to || pathname.startsWith(`${to}/`)
 
+const noLinks: HeaderLink[] = []
+
 /**
  * The site's sticky top bar: wordmark, nav links and theme toggle, plus the
  * signed-in email and "Log out" in the admin variant.
@@ -50,7 +52,7 @@ const Header: FC<HeaderProps> = ({
   variant = 'public',
   brand = 'Akli Aissat',
   brandTo = '/',
-  links = [],
+  links = noLinks,
   email,
   onLogout,
   className: extraClassName,

@@ -19,8 +19,8 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      # Nothing else enforces .prettierrc — without this, 60 files drifted
-      # from it unnoticed. `pnpm format` fixes a failure.
+      # Nothing else enforces Oxfmt's formatting. `pnpm format` fixes a
+      # failure.
       - name: Format
         run: pnpm check:format
 

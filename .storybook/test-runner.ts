@@ -20,14 +20,14 @@ const preVisit: TestRunnerConfig['preVisit'] = async (page, context) => {
   const theme = process.env.STORYBOOK_A11Y_THEME
   if (!theme) return
 
-  await page.evaluate((theme) => {
+  await page.evaluate((pageTheme) => {
     // @ts-expect-error -- ad hoc guard on the page's global scope, not typed
     if (globalThis.__a11yThemeSet) return
     // @ts-expect-error -- ad hoc guard on the page's global scope, not typed
     globalThis.__a11yThemeSet = true
     // @ts-expect-error -- Storybook's injected preview runtime channel, not typed
     globalThis.__STORYBOOK_ADDONS_CHANNEL__.emit('updateGlobals', {
-      globals: { theme },
+      globals: { theme: pageTheme },
     })
   }, theme)
 }

@@ -23,7 +23,7 @@ const ThemeToggle = () => {
   useLayoutEffect(() => {
     const initialTheme = getInitialTheme()
     applyTheme(initialTheme)
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // oxlint-disable-next-line react/set-state-in-effect
     setTheme(initialTheme)
   }, [])
 

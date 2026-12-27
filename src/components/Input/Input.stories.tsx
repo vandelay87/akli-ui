@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 
 import { iconNotFound, iconRemove } from '../Icons'
-import Input, { InputProps } from './Input'
+import type { InputProps } from './Input'
+import Input from './Input'
 
 // Input is a controlled component (`value` + `onChange`), so every story
 // renders through this wrapper to keep typing interactive in the Storybook

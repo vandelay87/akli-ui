@@ -127,6 +127,22 @@ function App() {
 }
 ```
 
+## Development
+
+Linting uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) (`oxlint.config.ts`) and formatting uses [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) (`.oxfmtrc.json`). CI runs `lint`, `check:format` and `typecheck` on every pull request, and each must pass with zero errors and zero warnings.
+
+| Script         | Runs                                  |
+| -------------- | ------------------------------------- |
+| `lint`         | Oxlint, failing on warnings           |
+| `lint:fix`     | Oxlint with fixes                     |
+| `format`       | Oxfmt, writing changes                |
+| `check:format` | Oxfmt in check mode                   |
+| `typecheck`    | `tsc --noEmit`                        |
+| `test`         | Vitest                                |
+| `storybook`    | Storybook dev server on port 6006     |
+
+The repo recommends the Oxc VS Code extension, which formats on save and applies lint fixes on save.
+
 ## Releasing
 
 Versioning and publishing to npm are automated with [Changesets](https://github.com/changesets/changesets). A PR that changes published package behavior (anything under `src/`, not internal-only tooling/docs) needs a changeset:

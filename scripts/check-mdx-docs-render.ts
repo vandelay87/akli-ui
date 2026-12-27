@@ -88,12 +88,13 @@ const renderDocsEntry = async (
   await waitForPageReady(page)
 
   return page.evaluate(
-    async ({ storyId, timeoutMs, channelPollTimeoutMs, events }) => {
+    async ({ pageStoryId, timeoutMs, channelPollTimeoutMs, events }) => {
       const channelReady = async () => {
         const start = Date.now()
         while (Date.now() - start < channelPollTimeoutMs) {
           // @ts-expect-error -- Storybook's injected preview runtime channel, not typed
           if (globalThis.__STORYBOOK_ADDONS_CHANNEL__) return true
+          // oxlint-disable-next-line no-await-in-loop
           await new Promise((resolve) => setTimeout(resolve, 100))
         }
         return false
@@ -138,7 +139,7 @@ const renderDocsEntry = async (
           })
         }
         listeners[events.storyMissing] = (id: unknown) => {
-          if (id === storyId) settle({ outcome: 'storyMissing' })
+          if (id === pageStoryId) settle({ outcome: 'storyMissing' })
         }
 
         Object.entries(listeners).forEach(([eventName, listener]) =>
@@ -147,11 +148,11 @@ const renderDocsEntry = async (
 
         setTimeout(() => settle({ outcome: 'timeout' }), timeoutMs)
 
-        channel.emit(events.setCurrentStory, { storyId, viewMode: 'docs' })
+        channel.emit(events.setCurrentStory, { storyId: pageStoryId, viewMode: 'docs' })
       })
     },
     {
-      storyId,
+      pageStoryId: storyId,
       timeoutMs: RENDER_TIMEOUT_MS,
       channelPollTimeoutMs: CHANNEL_POLL_TIMEOUT_MS,
       events: {
