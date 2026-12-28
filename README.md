@@ -126,7 +126,7 @@ function App() {
 
 ## Development
 
-Linting uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) (`oxlint.config.ts`), with type-aware rules through `oxlint-tsgolint`, and formatting uses [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) (`.oxfmtrc.json`). CI runs `lint`, `check:format` and `typecheck` on every pull request, and each must pass with zero errors and zero warnings.
+Linting uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) (`oxlint.config.ts`, built from the layers in [`@akli-dev/oxlint-config`](https://github.com/vandelay87/oxlint-config)), with type-aware rules through `oxlint-tsgolint`, and formatting uses [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) (`.oxfmtrc.json`). CI runs `lint`, `check:format` and `typecheck` on every pull request, and each must pass with zero errors and zero warnings.
 
 | Script         | Runs                              |
 | -------------- | --------------------------------- |

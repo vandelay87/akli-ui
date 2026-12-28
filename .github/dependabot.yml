@@ -11,6 +11,7 @@ updates:
           - oxlint
           - oxfmt
           - oxlint-tsgolint
+          - "@akli-dev/oxlint-config"
       npm-minor-and-patch:
         update-types:
           - minor

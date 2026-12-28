@@ -8,6 +8,9 @@ importers:
 
   .:
     devDependencies:
+      '@akli-dev/oxlint-config':
+        specifier: ^1.0.0
+        version: 1.0.0(oxlint-tsgolint@7.1.2000)(oxlint@1.99.0(oxlint-tsgolint@7.1.2000))
       '@changesets/changelog-github':
         specifier: ^2.0.0
         version: 2.0.1
@@ -112,6 +115,16 @@ packages:
 
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
+
+  '@akli-dev/oxlint-config@1.0.0':
+    resolution: {integrity: sha512-RH8SOgeeGcYR3dJHuJYKJnK7o0iBNYRTDRJZtOKN7lwIqY6f4fpOAUDAygSuiOYWoqt9pQDOFVtg6FQIXw0Rjw==}
+    engines: {node: '>=24', npm: '>=11.5.1'}
+    peerDependencies:
+      oxlint: ^1.99.0
+      oxlint-tsgolint: ^7.1.2000
+    peerDependenciesMeta:
+      oxlint-tsgolint:
+        optional: true
 
   '@ast-grep/napi-darwin-arm64@0.36.3':
     resolution: {integrity: sha512-uM0Hrm5gcHqaBL64ktmPBFMTorTlPKWsUfi0E2Cg09GJfeYWvZmicCqgd7qVtjURmQvFQdb4JSqHIkJvws6Uqw==}
@@ -4563,6 +4576,12 @@ packages:
 snapshots:
 
   '@adobe/css-tools@4.5.0': {}
+
+  '@akli-dev/oxlint-config@1.0.0(oxlint-tsgolint@7.1.2000)(oxlint@1.99.0(oxlint-tsgolint@7.1.2000))':
+    dependencies:
+      oxlint: 1.99.0(oxlint-tsgolint@7.1.2000)
+    optionalDependencies:
+      oxlint-tsgolint: 7.1.2000
 
   '@ast-grep/napi-darwin-arm64@0.36.3':
     optional: true

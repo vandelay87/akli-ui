@@ -57,6 +57,7 @@
     "changeset": "changeset"
   },
   "devDependencies": {
+    "@akli-dev/oxlint-config": "^1.0.0",
     "@changesets/changelog-github": "^2.0.0",
     "@changesets/cli": "^3.0.1",
     "@size-limit/preset-small-lib": "^13.0.3",
