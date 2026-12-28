@@ -28,15 +28,6 @@ const withTheme: Decorator = (Story, context) => {
   return Story();
 };
 
-// Project-wide router context: Footer/Header/Link all render
-// react-router-dom's Link/useLocation internally, so every story needs a
-// router in scope to render at all. react-router-dom throws at runtime on a
-// nested <Router> ("You cannot render a <Router> inside another <Router>"),
-// so a story can't layer its own local MemoryRouter on top of this one —
-// instead, a story that needs a specific "current" route (Header, whose
-// aria-current="page" depends on it) sets `parameters.router.initialEntries`
-// and this decorator threads it into the single MemoryRouter instance. Most
-// stories (Footer, Link) don't care which route is current and just omit it.
 const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string");
 
@@ -47,6 +38,15 @@ const getInitialEntries = (router: unknown): string[] | undefined => {
   return isStringArray(router.initialEntries) ? router.initialEntries : undefined;
 };
 
+// Project-wide router context: Footer/Header/Link all render
+// react-router-dom's Link/useLocation internally, so every story needs a
+// router in scope to render at all. react-router-dom throws at runtime on a
+// nested <Router> ("You cannot render a <Router> inside another <Router>"),
+// so a story can't layer its own local MemoryRouter on top of this one —
+// instead, a story that needs a specific "current" route (Header, whose
+// aria-current="page" depends on it) sets `parameters.router.initialEntries`
+// and this decorator threads it into the single MemoryRouter instance. Most
+// stories (Footer, Link) don't care which route is current and just omit it.
 const withRouter: Decorator = (Story, context) => {
   const initialEntries = getInitialEntries(context.parameters.router);
   return createElement(
