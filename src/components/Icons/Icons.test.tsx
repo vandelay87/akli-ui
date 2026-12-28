@@ -8,6 +8,7 @@ import { expectNoA11yViolations } from "../../../tests/setup";
 import * as pkg from "../../index";
 
 const entries = Object.entries(icons);
+const pkgExports = new Map<string, unknown>(Object.entries(pkg));
 const glyphs = entries.filter((entry): entry is [string, ReactElement] => isValidElement(entry[1]));
 const sizedIcons = entries.filter(
   (entry): entry is [string, FC<SizedIconProps>] => typeof entry[1] === "function",
@@ -51,8 +52,8 @@ describe("icons barrel", () => {
     expect(glyphs.length + sizedIcons.length).toBe(entries.length);
   });
 
-  it.each(entries.map(([name]) => name))("%s is exported from the package root", (name) => {
-    expect(pkg[name as keyof typeof pkg]).toBe(icons[name as keyof typeof icons]);
+  it.each(entries)("%s is exported from the package root", (name, icon) => {
+    expect(pkgExports.get(name)).toBe(icon);
   });
 
   it("has no accessibility violations across every icon", async () => {

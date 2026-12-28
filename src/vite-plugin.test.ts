@@ -19,13 +19,16 @@ const indexHtml = `<!doctype html>
 </html>`;
 
 const buildIndexHtml = async (root: string, plugins: Plugin[]): Promise<string> => {
-  const output = (await build({
+  const output = await build({
     root,
     configFile: false,
     logLevel: "silent",
     plugins,
     build: { write: false, assetsInlineLimit: 0 },
-  })) as Rolldown.RolldownOutput;
+  });
+  if (Array.isArray(output) || !("output" in output)) {
+    throw new Error("Expected a single build output");
+  }
 
   const html = output.output.find(
     (file): file is Rolldown.OutputAsset => file.fileName === "index.html",
@@ -90,11 +93,13 @@ describe("bootstrapTheme()", () => {
 
 describe("vite-plugin entry", () => {
   it("imports nothing from the component barrel or any component", async () => {
-    const [output] = (await build({
+    const outputs = await build({
       configFile: "vite.config.ts",
       logLevel: "silent",
       build: { write: false },
-    })) as Rolldown.RolldownOutput[];
+    });
+    if (!Array.isArray(outputs)) throw new Error("Expected one build output per entry");
+    const [output] = outputs;
 
     const chunks = new Map(
       output.output

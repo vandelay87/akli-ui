@@ -22,6 +22,7 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "vite.config.ts",
+    "oxlint.config.ts",
     "tests/**/*.ts",
     ".storybook/**/*.ts",
     "scripts/**/*.ts"

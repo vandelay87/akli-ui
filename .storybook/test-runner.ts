@@ -21,12 +21,11 @@ const preVisit: TestRunnerConfig["preVisit"] = async (page, context) => {
   if (!theme) return;
 
   await page.evaluate((pageTheme) => {
-    // @ts-expect-error -- ad hoc guard on the page's global scope, not typed
     if (globalThis.__a11yThemeSet) return;
-    // @ts-expect-error -- ad hoc guard on the page's global scope, not typed
     globalThis.__a11yThemeSet = true;
-    // @ts-expect-error -- Storybook's injected preview runtime channel, not typed
-    globalThis.__STORYBOOK_ADDONS_CHANNEL__.emit("updateGlobals", {
+    const channel = globalThis.__STORYBOOK_ADDONS_CHANNEL__;
+    if (!channel) throw new Error("Storybook's preview channel is not available");
+    channel.emit("updateGlobals", {
       globals: { theme: pageTheme },
     });
   }, theme);

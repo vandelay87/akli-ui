@@ -1,6 +1,7 @@
 import List, { ListItem } from "@components/List";
-import type { CSSProperties, FC, ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 
+import type { StyleWithVars } from "../../utils/cssVars";
 import { cx } from "../../utils/cx";
 
 import styles from "./Grid.module.css";
@@ -31,8 +32,8 @@ const Grid: FC<GridProps> = ({ children, columns = 3, minWidth, className: extra
     extraClassName,
   );
 
-  const gridStyle = minWidth
-    ? ({ "--grid-min-width": minWidthVarMap[minWidth] } as CSSProperties)
+  const gridStyle: StyleWithVars | undefined = minWidth
+    ? { "--grid-min-width": minWidthVarMap[minWidth] }
     : undefined;
 
   return (

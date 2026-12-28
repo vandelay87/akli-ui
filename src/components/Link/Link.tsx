@@ -1,6 +1,7 @@
-import type { CSSProperties, FC, ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
+import type { StyleWithVars } from "../../utils/cssVars";
 import { cx } from "../../utils/cx";
 import { isExternalHref } from "./isExternalHref";
 
@@ -73,7 +74,9 @@ const Link: FC<LinkProps> = ({
   // --link-icon-rotate is consumed by .linkIcon itself (interactions.module.css)
   // rather than a separate class, so the existing nudge/reduced-motion rules
   // apply unchanged whether or not rotateIcon is set.
-  const iconStyle = rotateIcon ? ({ "--link-icon-rotate": "45deg" } as CSSProperties) : undefined;
+  const iconStyle: StyleWithVars | undefined = rotateIcon
+    ? { "--link-icon-rotate": "45deg" }
+    : undefined;
 
   const content = icon ? (
     <>

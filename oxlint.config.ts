@@ -32,6 +32,25 @@ const base: OxlintConfig = {
   },
 };
 
+const typeAware: OxlintConfig = {
+  plugins: ["typescript"],
+  options: { typeAware: true },
+  rules: {
+    "no-implied-eval": "off",
+
+    "typescript/no-misused-promises": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/prefer-promise-reject-errors": "error",
+    "typescript/require-await": "error",
+    "typescript/restrict-plus-operands": "error",
+  },
+};
+
 const react: OxlintConfig = {
   plugins: ["react", "jsx-a11y"],
   settings: { react: { version: "19" } },
@@ -113,7 +132,7 @@ const vitest: OxlintConfig = {
 };
 
 export default defineConfig({
-  extends: [base, react, vitest],
+  extends: [base, typeAware, react, vitest],
   plugins: [],
   env: { browser: true },
   overrides: [

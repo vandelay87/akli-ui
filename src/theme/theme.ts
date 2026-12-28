@@ -4,7 +4,7 @@ export const THEME_ATTRIBUTE = "data-theme";
 export const STORAGE_KEY = "theme";
 export const SYSTEM_DARK_QUERY = "(prefers-color-scheme: dark)";
 
-const isTheme = (value: string | null): value is Theme => value === "light" || value === "dark";
+export const isTheme = (value: unknown): value is Theme => value === "light" || value === "dark";
 
 /**
  * The theme a page should start in: an existing `data-theme` on `<html>`

@@ -27,7 +27,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 - CSS Modules
 - Storybook 10 (`@storybook/react-vite`, `addon-a11y`, `addon-docs`/autodocs, `@storybook/test-runner`)
 - Vitest + Testing Library + `vitest-axe`
-- Oxlint (`oxlint.config.ts`) + Oxfmt (`.oxfmtrc.json`, defaults plus `sortImports`). Scripts: `lint` (fails on warnings), `lint:fix`, `format`, `check:format`, `typecheck`. CI gates on `lint`, `check:format` and `typecheck` at zero errors and zero warnings.
+- Oxlint (`oxlint.config.ts`, type-aware through `oxlint-tsgolint`; every file it lints is in `tsconfig.json`) + Oxfmt (`.oxfmtrc.json`, defaults plus `sortImports`). Scripts: `lint` (fails on warnings), `lint:fix`, `format`, `check:format`, `typecheck`. CI gates on `lint`, `check:format` and `typecheck` at zero errors and zero warnings.
 - Changesets (versioning + npm Trusted Publishing/OIDC — no npm token stored in this repo)
 - Package manager: pnpm (do not use npm or yarn)
 

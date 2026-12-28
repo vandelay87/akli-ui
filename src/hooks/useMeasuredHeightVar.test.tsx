@@ -12,9 +12,9 @@ import { useMeasuredHeightVar } from "./useMeasuredHeightVar";
 // so a same-height `fire` would always look like a change). Every firing in
 // this file is an explicit `fire`.
 
-const makeEntry = (blockSize: number, element: Element): Partial<ResizeObserverEntry> => ({
+const makeEntryInit = (blockSize: number, element: Element) => ({
   target: element,
-  borderBoxSize: [{ blockSize, inlineSize: 0 } as ResizeObserverSize],
+  borderBoxSize: [{ blockSize, inlineSize: 0 }],
 });
 
 beforeEach(() => {
@@ -48,7 +48,7 @@ describe("useMeasuredHeightVar", () => {
     const [observer] = MockResizeObserver.instances;
     expect(observer.observe).toHaveBeenCalledWith(element);
     act(() => {
-      observer.fire(makeEntry(48, element));
+      observer.fire(makeEntryInit(48, element));
     });
 
     expect(document.documentElement.style.getPropertyValue("--test-height")).toBe("48px");
@@ -61,17 +61,17 @@ describe("useMeasuredHeightVar", () => {
     const setPropertySpy = vi.spyOn(document.documentElement.style, "setProperty");
 
     act(() => {
-      observer.fire(makeEntry(48, element));
+      observer.fire(makeEntryInit(48, element));
     });
     expect(setPropertySpy).toHaveBeenCalledTimes(1);
 
     act(() => {
-      observer.fire(makeEntry(48.2, element)); // rounds to the same 48px — no redundant write
+      observer.fire(makeEntryInit(48.2, element)); // rounds to the same 48px — no redundant write
     });
     expect(setPropertySpy).toHaveBeenCalledTimes(1);
 
     act(() => {
-      observer.fire(makeEntry(60, element));
+      observer.fire(makeEntryInit(60, element));
     });
     expect(setPropertySpy).toHaveBeenCalledTimes(2);
     expect(document.documentElement.style.getPropertyValue("--test-height")).toBe("60px");
@@ -87,7 +87,7 @@ describe("useMeasuredHeightVar", () => {
     const [observer] = MockResizeObserver.instances;
     expect(observer.observe).toHaveBeenCalledWith(element);
     act(() => {
-      observer.fire(makeEntry(72, element));
+      observer.fire(makeEntryInit(72, element));
     });
     expect(document.documentElement.style.getPropertyValue("--test-height")).toBe("72px");
   });
@@ -106,7 +106,7 @@ describe("useMeasuredHeightVar", () => {
     expect(newObserver.disconnect).not.toHaveBeenCalled();
 
     act(() => {
-      newObserver.fire(makeEntry(96, newElement));
+      newObserver.fire(makeEntryInit(96, newElement));
     });
     expect(document.documentElement.style.getPropertyValue("--test-height")).toBe("96px");
   });
@@ -124,14 +124,14 @@ describe("useMeasuredHeightVar", () => {
     const { rerender, getByTestId } = render(<Harness />);
     const element = getByTestId("a");
     act(() => {
-      MockResizeObserver.instances[0].fire(makeEntry(48, element));
+      MockResizeObserver.instances[0].fire(makeEntryInit(48, element));
     });
 
     rerender(<Harness propertyName="--other-height" />);
     expect(MockResizeObserver.instances[0].disconnect).toHaveBeenCalledTimes(1);
     const newObserver = MockResizeObserver.instances[1];
     act(() => {
-      newObserver.fire(makeEntry(48, element));
+      newObserver.fire(makeEntryInit(48, element));
     });
 
     expect(document.documentElement.style.getPropertyValue("--other-height")).toBe("48px");

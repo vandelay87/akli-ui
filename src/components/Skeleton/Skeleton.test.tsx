@@ -9,7 +9,7 @@ describe("Skeleton", () => {
     "renders a %s block that is hidden from assistive tech and announces nothing",
     (shape) => {
       const { container } = render(<Skeleton shape={shape} />);
-      const block = container.firstElementChild as HTMLElement;
+      const block = container.firstElementChild;
 
       expect(block).toHaveAttribute("aria-hidden", "true");
       expect(block).not.toHaveAttribute("role");

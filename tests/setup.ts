@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom";
-import { expect, vi } from "vitest";
+import { expect, vi, type Mock } from "vitest";
 import { configureAxe } from "vitest-axe";
 import * as matchers from "vitest-axe/matchers";
 
@@ -39,29 +39,39 @@ export const expectNoA11yViolations = async (container: Element): Promise<void> 
 // across tests within a file. A test that must control every firing (so the
 // auto-fire's `0px` jsdom height can't mask a caching bug) sets
 // `MockResizeObserver.autoFire = false` and restores it afterwards.
-export class MockResizeObserver {
+type ResizeObserverEntryInit = Partial<ResizeObserverEntry> & Pick<ResizeObserverEntry, "target">;
+
+const makeResizeObserverEntry = (init: ResizeObserverEntryInit): ResizeObserverEntry => ({
+  contentRect: init.target.getBoundingClientRect(),
+  borderBoxSize: [],
+  contentBoxSize: [],
+  devicePixelContentBoxSize: [],
+  ...init,
+});
+
+export class MockResizeObserver implements ResizeObserver {
   static instances: MockResizeObserver[] = [];
   static autoFire = true;
   callback: ResizeObserverCallback;
-  observe: ReturnType<typeof vi.fn>;
+  observe: Mock<ResizeObserver["observe"]>;
   unobserve = vi.fn();
   disconnect = vi.fn();
 
   constructor(callback: ResizeObserverCallback) {
     this.callback = callback;
     MockResizeObserver.instances.push(this);
-    this.observe = vi.fn((element: Element) => {
+    this.observe = vi.fn<ResizeObserver["observe"]>((element) => {
       if (!MockResizeObserver.autoFire) return;
-      callback([{ target: element } as ResizeObserverEntry], this as unknown as ResizeObserver);
+      callback([makeResizeObserverEntry({ target: element })], this);
     });
   }
 
-  fire(entry: Partial<ResizeObserverEntry>) {
-    this.callback([entry as ResizeObserverEntry], this as unknown as ResizeObserver);
+  fire(entry: ResizeObserverEntryInit) {
+    this.callback([makeResizeObserverEntry(entry)], this);
   }
 }
 
-window.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver;
+window.ResizeObserver = MockResizeObserver;
 
 export const resetTheme = (): void => {
   localStorage.clear();
