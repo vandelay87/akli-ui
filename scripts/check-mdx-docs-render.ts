@@ -56,6 +56,13 @@ const RAW_TABLE_EXCERPT_CHARS = 80;
 // leaves one of these in a rendered paragraph's text.
 const GFM_TABLE_DELIMITER_ROW = /\|\s*:?-{3,}:?\s*\|/;
 
+const isStorybookIndex = (value: unknown): value is StorybookIndex =>
+  typeof value === "object" &&
+  value !== null &&
+  "entries" in value &&
+  typeof value.entries === "object" &&
+  value.entries !== null;
+
 const isUnattachedMdxDocsEntry = (entry: StorybookIndexEntry): boolean =>
   entry.type === "docs" && entry.tags.includes("unattached-mdx");
 
@@ -73,7 +80,11 @@ const fetchIndex = async (): Promise<StorybookIndex> => {
   if (!response.ok) {
     throw new Error(`Fetching ${url} failed: ${response.status} ${response.statusText}`);
   }
-  return (await response.json()) as StorybookIndex;
+  const index: unknown = await response.json();
+  if (!isStorybookIndex(index)) {
+    throw new Error(`${url} is not a Storybook index: it has no \`entries\` object`);
+  }
+  return index;
 };
 
 const renderDocsEntry = async (page: Page, storyId: string): Promise<RenderResult> => {
@@ -86,7 +97,6 @@ const renderDocsEntry = async (page: Page, storyId: string): Promise<RenderResul
       const channelReady = async () => {
         const start = Date.now();
         while (Date.now() - start < channelPollTimeoutMs) {
-          // @ts-expect-error -- Storybook's injected preview runtime channel, not typed
           if (globalThis.__STORYBOOK_ADDONS_CHANNEL__) return true;
           // oxlint-disable-next-line no-await-in-loop
           await new Promise((resolve) => setTimeout(resolve, 100));
@@ -94,11 +104,16 @@ const renderDocsEntry = async (page: Page, storyId: string): Promise<RenderResul
         return false;
       };
 
-      if (!(await channelReady())) {
+      const channel = (await channelReady()) ? globalThis.__STORYBOOK_ADDONS_CHANNEL__ : undefined;
+      if (!channel) {
         return { outcome: "no-channel" } as const;
       }
-      // @ts-expect-error -- Storybook's injected preview runtime channel, not typed
-      const channel = globalThis.__STORYBOOK_ADDONS_CHANNEL__;
+
+      const stringField = (value: unknown, key: string): string | undefined => {
+        if (typeof value !== "object" || value === null) return undefined;
+        const field: unknown = Reflect.get(value, key);
+        return typeof field === "string" ? field : undefined;
+      };
 
       return new Promise<RenderResult>((resolve) => {
         let settled = false;
@@ -117,17 +132,18 @@ const renderDocsEntry = async (page: Page, storyId: string): Promise<RenderResul
 
         listeners[events.docsRendered] = () => settle({ outcome: "docsRendered" });
         listeners[events.storyThrewException] = (error: unknown) => {
-          const err = error as { name?: string; message?: string };
           settle({
             outcome: "storyThrewException",
-            errorMessage: `${err?.name ?? "Error"}: ${err?.message ?? String(error)}`,
+            errorMessage: `${stringField(error, "name") ?? "Error"}: ${stringField(error, "message") ?? String(error)}`,
           });
         };
         listeners[events.storyErrored] = (data: unknown) => {
-          const err = data as { title?: string; description?: string };
           settle({
             outcome: "storyErrored",
-            errorMessage: err?.description ?? err?.title ?? JSON.stringify(data),
+            errorMessage:
+              stringField(data, "description") ??
+              stringField(data, "title") ??
+              JSON.stringify(data),
           });
         };
         listeners[events.storyMissing] = (id: unknown) => {

@@ -2,7 +2,7 @@ import type { Decorator, Preview } from "@storybook/react-vite";
 import { createElement } from "react";
 import { MemoryRouter } from "react-router-dom";
 
-import { applyTheme, type Theme } from "../src/theme/theme";
+import { applyTheme, isTheme } from "../src/theme/theme";
 
 // Runs against this package's *source*, not the published dist/ bundle —
 // see README.md's "Required CSS imports" for the equivalent consumer-facing
@@ -23,7 +23,8 @@ import "../src/styles/fonts.css";
 import "../src/styles/tokens.css";
 
 const withTheme: Decorator = (Story, context) => {
-  applyTheme(context.globals.theme as Theme);
+  const theme: unknown = context.globals.theme;
+  if (isTheme(theme)) applyTheme(theme);
   return Story();
 };
 
@@ -36,8 +37,18 @@ const withTheme: Decorator = (Story, context) => {
 // aria-current="page" depends on it) sets `parameters.router.initialEntries`
 // and this decorator threads it into the single MemoryRouter instance. Most
 // stories (Footer, Link) don't care which route is current and just omit it.
+const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === "string");
+
+const getInitialEntries = (router: unknown): string[] | undefined => {
+  if (typeof router !== "object" || router === null || !("initialEntries" in router)) {
+    return undefined;
+  }
+  return isStringArray(router.initialEntries) ? router.initialEntries : undefined;
+};
+
 const withRouter: Decorator = (Story, context) => {
-  const initialEntries = context.parameters.router?.initialEntries as string[] | undefined;
+  const initialEntries = getInitialEntries(context.parameters.router);
   return createElement(
     MemoryRouter,
     initialEntries ? { initialEntries } : null,

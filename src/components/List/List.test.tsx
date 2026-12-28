@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
-import type { CSSProperties } from "react";
 import { describe, it, expect } from "vitest";
 
 import { expectNoA11yViolations } from "../../../tests/setup";
+import type { StyleWithVars } from "../../utils/cssVars";
 import List, { ListItem } from "./List";
 
 describe("List", () => {
@@ -26,8 +26,9 @@ describe("List", () => {
   });
 
   it("passes other props such as style and arbitrary attributes through to the list element", () => {
+    const style: StyleWithVars = { "--grid-min-width": "200px" };
     render(
-      <List style={{ "--grid-min-width": "200px" } as CSSProperties} data-testid="grid-list">
+      <List style={style} data-testid="grid-list">
         Content
       </List>,
     );

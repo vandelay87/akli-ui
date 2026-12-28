@@ -240,9 +240,19 @@ const checkInjectedCssImports = (components: ComponentAnalysis[]) => {
   }
 };
 
-const installedVersion = (dependency: string): string =>
-  JSON.parse(readFileSync(path.join(repoRoot, "node_modules", dependency, "package.json"), "utf8"))
-    .version;
+const installedVersion = (dependency: string): string => {
+  const manifest: unknown = JSON.parse(
+    readFileSync(path.join(repoRoot, "node_modules", dependency, "package.json"), "utf8"),
+  );
+  const version =
+    typeof manifest === "object" && manifest !== null && "version" in manifest
+      ? manifest.version
+      : undefined;
+  if (typeof version !== "string") {
+    throw new Error(`node_modules/${dependency}/package.json has no version`);
+  }
+  return version;
+};
 
 const writeConsumerEntry = (appDir: string, imports: string[]) =>
   writeFileSync(

@@ -1,3 +1,5 @@
+import { runInThisContext } from "node:vm";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { mockMatchMedia, resetTheme } from "../../tests/setup";
@@ -95,7 +97,7 @@ describe("themeBootstrapScript", () => {
   it.each(scenarios)("$name", (scenario) => {
     arrange(scenario);
 
-    new Function(themeBootstrapScript)();
+    runInThisContext(themeBootstrapScript);
 
     expect(document.documentElement.getAttribute("data-theme")).toBe(scenario.expected);
   });

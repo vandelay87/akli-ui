@@ -68,7 +68,7 @@ export const BrokenImage: Story = {
 const HeldLoading = (args: Story["args"]) => {
   const [src] = useState(() => `${placeholder}?held=${Date.now()}`);
   const holdLoad = useCallback((node: HTMLDivElement | null) => {
-    if (!node) return;
+    if (!node) return undefined;
     const swallow = (event: Event) => event.stopPropagation();
     node.addEventListener("load", swallow, true);
     return () => node.removeEventListener("load", swallow, true);

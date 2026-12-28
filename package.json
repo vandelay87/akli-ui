@@ -75,6 +75,7 @@
     "jsdom": "^31.0.1",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "playwright": "1.66.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

@@ -194,8 +194,8 @@ type DocumentedPair = Omit<PairSpec, "label"> & {
 };
 
 // Resolves a pair's background to a concrete opaque Rgb, per Background's
-// `kind`. Exhaustive over the union (TypeScript flags a missing case as a
-// non-returning branch), so no `!` assertions are needed anywhere here.
+// `kind`. Exhaustive over the union (TypeScript flags a missing case at the
+// `never` default), so no `!` assertions are needed anywhere here.
 const resolveBackground = (declarations: Map<string, string>, background: Background): Rgb => {
   switch (background.kind) {
     case "solid":
@@ -206,6 +206,10 @@ const resolveBackground = (declarations: Map<string, string>, background: Backgr
         background.percent,
         resolveOpaqueColor(declarations, background.into),
       );
+    default: {
+      const unhandled: never = background;
+      throw new Error(`Unhandled background: ${JSON.stringify(unhandled)}`);
+    }
   }
 };
 

@@ -14,11 +14,11 @@ export const usePreloadImage = (
   const { fetchPriority = "high", crossOrigin, srcSet, sizes } = options;
 
   useEffect(() => {
-    if (!src || typeof document === "undefined") return;
+    if (!src || typeof document === "undefined") return undefined;
 
     // Check for existing link to prevent duplicates
     const selector = `link[rel="preload"][href="${src}"]`;
-    if (document.head.querySelector(selector)) return;
+    if (document.head.querySelector(selector)) return undefined;
 
     // Create the preload link
     const link = document.createElement("link");

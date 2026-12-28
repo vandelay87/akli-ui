@@ -111,7 +111,7 @@ export const preloadFonts = (): Plugin => {
     },
 
     transformIndexHtml() {
-      if (!fontFileName) return;
+      if (!fontFileName) return undefined;
 
       const normalizedBase = base.endsWith("/") ? base : `${base}/`;
 

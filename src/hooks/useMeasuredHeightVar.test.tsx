@@ -12,9 +12,9 @@ import { useMeasuredHeightVar } from "./useMeasuredHeightVar";
 // so a same-height `fire` would always look like a change). Every firing in
 // this file is an explicit `fire`.
 
-const makeEntry = (blockSize: number, element: Element): Partial<ResizeObserverEntry> => ({
+const makeEntry = (blockSize: number, element: Element) => ({
   target: element,
-  borderBoxSize: [{ blockSize, inlineSize: 0 } as ResizeObserverSize],
+  borderBoxSize: [{ blockSize, inlineSize: 0 }],
 });
 
 beforeEach(() => {

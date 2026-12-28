@@ -66,7 +66,7 @@ const config: StorybookConfig = {
   // node_modules/unplugin-dts/dist/shared/unplugin-dts.*.mjs) — a looser
   // match would also silently swallow any unrelated future plugin whose
   // name happens to contain "dts".
-  viteFinal: async (viteConfig) => {
+  viteFinal: (viteConfig) => {
     viteConfig.plugins = viteConfig.plugins?.filter((plugin) => {
       if (!plugin || !("name" in plugin)) return true;
       return plugin.name !== "unplugin-dts";
